@@ -1,0 +1,1879 @@
+Component: ARM Compiler 5.06 update 4 (build 422) Tool: armlink [4d35d2]
+
+==============================================================================
+
+Section Cross References
+
+    startup_mhscpu.o(RESET) refers to startup_mhscpu.o(STACK) for __initial_sp
+    startup_mhscpu.o(RESET) refers to startup_mhscpu.o(.text) for Reset_Handler
+    startup_mhscpu.o(RESET) refers to main.o(.text) for HardFault_Handler
+    startup_mhscpu.o(RESET) refers to uart.o(.text) for UART0_IRQHandler
+    startup_mhscpu.o(RESET) refers to timer.o(.text) for TIM0_1_IRQHandler
+    startup_mhscpu.o(RESET) refers to card_emu.o(.text) for EXTI2_IRQHandler
+    startup_mhscpu.o(.text) refers to startup_mhscpu.o(RESET) for __Vectors
+    startup_mhscpu.o(.text) refers to system_mhscpu.o(.text) for SystemInit
+    startup_mhscpu.o(.text) refers to entry.o(.ARM.Collect$$$$00000000) for __main
+    system_mhscpu.o(.text) refers to mhscpu_sysctrl.o(.text) for SYSCTRL_AHBPeriphClockCmd
+    system_mhscpu.o(.text) refers to system_mhscpu.o(.data) for SystemCoreClock
+    mhscpu_gpio.o(.text) refers to main.o(.text) for assert_failed
+    mhscpu_gpio.o(.text) refers to mhscpu_sysctrl.o(.text) for SYSCTRL_APBPeriphResetCmd
+    mhscpu_gpio.o(.text) refers to mhscpu_gpio.o(.constdata) for .constdata
+    mhscpu_gpio.o(.text) refers to mhscpu_gpio.o(.conststring) for .conststring
+    mhscpu_gpio.o(.text) refers to mhscpu_gpio.o(.data) for GPIO_OD_Mark
+    mhscpu_sysctrl.o(.text) refers to main.o(.text) for assert_failed
+    mhscpu_sysctrl.o(.text) refers to mhscpu_sysctrl.o(.emb_text) for __asm___16_mhscpu_sysctrl_c_220ebcab__SYSCTRL_Sleep
+    mhscpu_sysctrl.o(.text) refers to mhscpu_sysctrl.o(.conststring) for .conststring
+    mhscpu_uart.o(.text) refers to main.o(.text) for assert_failed
+    mhscpu_uart.o(.text) refers to mhscpu_sysctrl.o(.text) for SYSCTRL_APBPeriphResetCmd
+    mhscpu_uart.o(.text) refers to mhscpu_uart.o(.conststring) for .conststring
+    mhscpu_spi.o(.text) refers to mhscpu_sysctrl.o(.text) for SYSCTRL_APBPeriphResetCmd
+    mhscpu_spi.o(.text) refers to main.o(.text) for assert_failed
+    mhscpu_spi.o(.text) refers to mhscpu_spi.o(.conststring) for .conststring
+    mhscpu_timer.o(.text) refers to mhscpu_sysctrl.o(.text) for SYSCTRL_APBPeriphResetCmd
+    mhscpu_timer.o(.text) refers to main.o(.text) for assert_failed
+    mhscpu_timer.o(.text) refers to mhscpu_timer.o(.conststring) for .conststring
+    misc.o(.text) refers to main.o(.text) for assert_failed
+    mhscpu_exti.o(.text) refers to main.o(.text) for assert_failed
+    mhscpu_exti.o(.text) refers to mhscpu_exti.o(.conststring) for .conststring
+    mhscpu_i2c.o(.text) refers to mhscpu_sysctrl.o(.text) for SYSCTRL_APBPeriphResetCmd
+    mhscpu_i2c.o(.text) refers to main.o(.text) for assert_failed
+    mhscpu_i2c.o(.text) refers to mhscpu_i2c.o(.conststring) for .conststring
+    gpio.o(.text) refers to mhscpu_gpio.o(.text) for GPIO_Init
+    gpio.o(.text) refers to mhscpu_exti.o(.text) for EXTI_LineConfig
+    spi.o(.text) refers to mhscpu_gpio.o(.text) for GPIO_Init
+    spi.o(.text) refers to mhscpu_spi.o(.text) for SPI_Init
+    spi.o(.text) refers to spi.o(.data) for NFC_SPI
+    timer.o(.text) refers to mhscpu_timer.o(.text) for TIM_DeInit
+    timer.o(.text) refers to misc.o(.text) for NVIC_Init
+    timer.o(.text) refers to timer.o(.data) for g_current_tick
+    uart.o(.text) refers to mhscpu_uart.o(.text) for UART_Init
+    uart.o(.text) refers to memseta.o(.text) for __aeabi_memclr4
+    uart.o(.text) refers to mhscpu_gpio.o(.text) for GPIO_PinRemapConfig
+    uart.o(.text) refers to nfc_hal_debug.o(.text) for hal_debug_cmd_recv_handler
+    uart.o(.text) refers to uart.o(.bss) for g_uart_param
+    nfc_hal_config.o(.text) refers to nfc_hal_transfer.o(.text) for hal_nfc_write_register
+    nfc_hal_config.o(.text) refers to memseta.o(.text) for __aeabi_memclr
+    nfc_hal_config.o(.text) refers to printf8.o(i.__0printf$8) for __2printf
+    nfc_hal_config.o(.text) refers to nfc_hal_config.o(.bss) for RL
+    nfc_hal_config.o(.text) refers to nfc_hal_config.o(.data) for EMV_TEST
+    nfc_hal_config.o(.text) refers to nfc_hal_transfer.o(.constdata) for drv_interface
+    nfc_hal_config.o(.text) refers to nfc_hal_transfer.o(.bss) for g_pcd_module_info
+    nfc_hal_config.o(.text) refers to mhscpu_gpio.o(.text) for GPIO_ReadInputDataBit
+    nfc_hal_debug.o(.text) refers to memmovea.o(.text) for __aeabi_memmove
+    nfc_hal_debug.o(.text) refers to uart.o(.text) for uart_SendChar
+    nfc_hal_debug.o(.text) refers to nfc_hal_debug.o(.bss) for cmd
+    nfc_hal_debug.o(.text) refers to nfc_hal_transfer.o(.constdata) for drv_interface
+    nfc_hal_transfer.o(.text) refers to printf8.o(i.__0printf$8) for __2printf
+    nfc_hal_transfer.o(.text) refers to mhscpu_gpio.o(.text) for GPIO_ReadInputDataBit
+    nfc_hal_transfer.o(.text) refers to nfc_hal_transfer.o(.constdata) for drv_interface
+    nfc_hal_transfer.o(.text) refers to nfc_hal_transfer.o(.data) for NFC_DEBUG_LOG
+    nfc_hal_transfer.o(.text) refers to nfc_hal_config.o(.data) for EMV_TEST
+    nfc_hal_transfer.o(.text) refers to nfc_hal_config.o(.text) for hal_nfc_bit_check
+    nfc_hal_transfer.o(.text) refers to memseta.o(.text) for __aeabi_memclr4
+    nfc_hal_transfer.o(.text) refers to nfc_hal_transfer.o(.bss) for g_pcd_module_info
+    nfc_hal_transfer.o(.constdata) refers to spi.o(.text) for spi_config
+    nfc_hal_transfer.o(.constdata) refers to gpio.o(.text) for gpio_config
+    nfc_hal_transfer.o(.constdata) refers to timer.o(.text) for init_timer0
+    nfc_hal_transfer.o(.constdata) refers to uart.o(.text) for uart_SendChar
+    nfc_hal_dpo.o(.text) refers to nfc_hal_config.o(.text) for hal_nfc_bit_set
+    nfc_hal_dpo.o(.text) refers to memmovea.o(.text) for __aeabi_memcpy
+    nfc_hal_dpo.o(.text) refers to nfc_hal_dpo.o(.data) for gRfalDpoTableEntries
+    felica.o(.text) refers to ffltui.o(.text) for __aeabi_ui2f
+    felica.o(.text) refers to fdiv.o(.text) for __aeabi_fdiv
+    felica.o(.text) refers to fmul.o(.text) for __aeabi_fmul
+    felica.o(.text) refers to fadd.o(.text) for __aeabi_fadd
+    felica.o(.text) refers to cfrcmple.o(.text) for __aeabi_cfrcmple
+    felica.o(.text) refers to ffixui.o(.text) for __aeabi_f2uiz
+    felica.o(.text) refers to cfcmple.o(.text) for __aeabi_cfcmple
+    felica.o(.text) refers to nfc_hal_transfer.o(.text) for hal_nfc_write_register
+    felica.o(.text) refers to printf8.o(i.__0printf$8) for __2printf
+    felica.o(.text) refers to memmovea.o(.text) for __aeabi_memcpy
+    felica.o(.text) refers to dfltui.o(.text) for __aeabi_ui2d
+    felica.o(.text) refers to pow.o(i.pow) for pow
+    felica.o(.text) refers to dflti.o(.text) for __aeabi_i2d
+    felica.o(.text) refers to dmul.o(.text) for __aeabi_dmul
+    felica.o(.text) refers to dfixui.o(.text) for __aeabi_d2uiz
+    felica.o(.text) refers to nfc_hal_transfer.o(.data) for NFC_DEBUG_LOG
+    iso14443_4.o(.text) refers to memmovea.o(.text) for __aeabi_memcpy
+    iso14443_4.o(.text) refers to nfc_hal_config.o(.text) for pcd_set_tmo
+    iso14443_4.o(.text) refers to nfc_hal_transfer.o(.text) for pcd_com_transceive
+    iso14443_4.o(.text) refers to printf8.o(i.__0printf$8) for __2printf
+    iso14443_4.o(.text) refers to nfc_hal_transfer.o(.bss) for g_pcd_module_info
+    iso14443_4.o(.text) refers to nfc_hal_transfer.o(.data) for NFC_DEBUG_LOG
+    iso14443a.o(.text) refers to printf8.o(i.__0printf$8) for __2printf
+    iso14443a.o(.text) refers to nfc_hal_transfer.o(.text) for hal_nfc_write_register
+    iso14443a.o(.text) refers to nfc_hal_config.o(.text) for hal_nfc_set_register
+    iso14443a.o(.text) refers to nfc_hal_transfer.o(.data) for NFC_DEBUG_LOG
+    iso14443a.o(.text) refers to nfc_hal_config.o(.data) for EMV_TEST
+    iso14443a.o(.text) refers to memmovea.o(.text) for __aeabi_memcpy
+    iso14443a.o(.text) refers to nfc_hal_transfer.o(.bss) for g_pcd_module_info
+    iso14443a.o(.text) refers to iso14443a.o(.data) for gausMaxFrameSizeTable
+    iso14443b.o(.text) refers to printf8.o(i.__0printf$8) for __2printf
+    iso14443b.o(.text) refers to nfc_hal_config.o(.text) for hal_nfc_bit_clear
+    iso14443b.o(.text) refers to nfc_hal_transfer.o(.text) for pcd_com_transceive
+    iso14443b.o(.text) refers to memmovea.o(.text) for __aeabi_memcpy
+    iso14443b.o(.text) refers to nfc_hal_transfer.o(.data) for NFC_DEBUG_LOG
+    iso14443b.o(.text) refers to nfc_hal_config.o(.data) for EMV_TEST
+    iso14443b.o(.text) refers to iso14443b.o(.data) for gausMaxFrameSizeTableb
+    iso14443b.o(.text) refers to nfc_hal_transfer.o(.bss) for g_pcd_module_info
+    iso15693.o(.text) refers to nfc_hal_transfer.o(.text) for hal_nfc_write_register
+    iso15693.o(.text) refers to printf8.o(i.__0printf$8) for __2printf
+    iso15693.o(.text) refers to memmovea.o(.text) for __aeabi_memcpy
+    iso15693.o(.text) refers to memseta.o(.text) for __aeabi_memclr4
+    iso15693.o(.text) refers to nfc_hal_transfer.o(.data) for NFC_DEBUG_LOG
+    iso15693.o(.text) refers to memcmp.o(.text) for memcmp
+    iso15693.o(.text) refers to rfid.o(.bss) for g_statistics
+    mifare.o(.text) refers to printf8.o(i.__0printf$8) for __2printf
+    mifare.o(.text) refers to nfc_hal_transfer.o(.text) for hal_nfc_write_register
+    mifare.o(.text) refers to nfc_hal_config.o(.text) for pcd_set_tmo
+    mifare.o(.text) refers to memmovea.o(.text) for __aeabi_memcpy
+    mifare.o(.text) refers to nfc_hal_transfer.o(.data) for NFC_DEBUG_LOG
+    mifare.o(.text) refers to rfid.o(.bss) for g_statistics
+    card_emu.o(.text) refers to nfc_hal_config.o(.text) for hal_nfc_bit_set
+    card_emu.o(.text) refers to mhscpu_gpio.o(.text) for GPIO_SetBits
+    card_emu.o(.text) refers to optimize.o(.text) for mh1612s_card_emu_optimize_out_carrier_callback
+    card_emu.o(.text) refers to printf8.o(i.__0printf$8) for __2printf
+    card_emu.o(.text) refers to nfc_hal_transfer.o(.text) for hal_nfc_write_register
+    card_emu.o(.text) refers to card_emu.o(.data) for picc_run
+    card_emu.o(.text) refers to memmovea.o(.text) for __aeabi_memcpy
+    card_emu.o(.text) refers to card_emu.o(.constdata) for au16FSD_CODE
+    card_emu.o(.text) refers to strncpy.o(.text) for strncpy
+    card_emu.o(.text) refers to strlen.o(.text) for strlen
+    card_emu.o(.text) refers to memcmp.o(.text) for memcmp
+    card_emu.o(.text) refers to misc.o(.text) for NVIC_Init
+    card_emu.o(.text) refers to card_emu.o(.bss) for t4t_tag
+    card_emu.o(.text) refers to mhscpu_exti.o(.text) for EXTI_ClearITPendingBit
+    emv_contectless.o(.text) refers to iso14443a.o(.text) for pcd_request
+    emv_contectless.o(.text) refers to iso14443b.o(.text) for pcd_request_b
+    emv_contectless.o(.text) refers to printf8.o(i.__0printf$8) for __2printf
+    emv_contectless.o(.text) refers to memmovea.o(.text) for __aeabi_memcpy
+    emv_contectless.o(.text) refers to iso14443_4.o(.text) for ISO14443_4_HalfDuplexExchange
+    emv_contectless.o(.text) refers to memcmp.o(.text) for memcmp
+    emv_contectless.o(.text) refers to nfc_hal_config.o(.text) for pcd_delay_sfgi
+    emv_contectless.o(.text) refers to nfc_hal_transfer.o(.text) for pcd_com_transceive
+    emv_contectless.o(.text) refers to timer.o(.text) for mdelay
+    emv_contectless.o(.text) refers to nfc_hal_transfer.o(.constdata) for drv_interface
+    emv_contectless.o(.text) refers to emv_contectless.o(.data) for g_picc_det
+    emv_contectless.o(.text) refers to emv_contectless.o(.bss) for g_ATQx
+    emv_contectless.o(.text) refers to nfc_hal_config.o(.data) for EMV_DEBUG_LOG
+    emv_contectless.o(.text) refers to nfc_hal_transfer.o(.bss) for g_pcd_module_info
+    emv_contectless.o(.text) refers to nfc_hal_debug.o(.text) for make_packet
+    emv_contectless.o(.text) refers to nfc_hal_dpo.o(.text) for rfalDpoIsEnabled
+    rfid.o(.text) refers to memseta.o(.text) for __aeabi_memclr4
+    rfid.o(.text) refers to printf8.o(i.__0printf$8) for __2printf
+    rfid.o(.text) refers to nfc_hal_transfer.o(.text) for hal_nfc_write_register
+    rfid.o(.text) refers to memmovea.o(.text) for __aeabi_memcpy
+    rfid.o(.text) refers to iso15693.o(.text) for pcd_lock_dsfid
+    rfid.o(.text) refers to nfc_hal_debug.o(.text) for make_packet
+    rfid.o(.text) refers to rfid.o(.bss) for g_tag_info
+    rfid.o(.text) refers to rfid.o(.data) for iso15693_uid
+    rfid.o(.text) refers to nfc_hal_transfer.o(.data) for NFC_DEBUG_LOG
+    rfid.o(.text) refers to rfid.o(.constdata) for .constdata
+    rfid.o(.text) refers to felica.o(.text) for pcd_request_c
+    rfid.o(.text) refers to mifare.o(.text) for pcd_write
+    rfid.o(.text) refers to iso14443_4.o(.text) for ISO14443_4_HalfDuplexExchange
+    rfid.o(.text) refers to iso14443b.o(.text) for get_idcard_num
+    rfid.o(.text) refers to timer.o(.text) for mdelay
+    rfid.o(.text) refers to iso14443a.o(.text) for pcd_rats_a
+    rfid.o(.text) refers to nfc_hal_transfer.o(.bss) for g_pcd_module_info
+    rfid.o(.text) refers to nfc_hal_config.o(.text) for hal_nfc_config
+    rfid.o(.text) refers to gpio.o(.text) for led_fail_off
+    rfid.o(.text) refers to dfltui.o(.text) for __aeabi_ui2d
+    rfid.o(.text) refers to dmul.o(.text) for __aeabi_dmul
+    rfid.o(.text) refers to ddiv.o(.text) for __aeabi_ddiv
+    rfid.o(.text) refers to dadd.o(.text) for __aeabi_dadd
+    rfid.o(.text) refers to dfixui.o(.text) for __aeabi_d2uiz
+    rfid.o(.text) refers to mhscpu_gpio.o(.text) for GPIO_ReadInputDataBit
+    rfid.o(.text) refers to nfc_hal_transfer.o(.constdata) for drv_interface
+    rfid.o(.text) refers to malloc.o(i.malloc) for malloc
+    rfid.o(.text) refers to rand.o(.text) for rand
+    rfid.o(.text) refers to malloc.o(i.free) for free
+    fusion.o(.text) refers to printf8.o(i.__0printf$8) for __2printf
+    fusion.o(.text) refers to card_emu.o(.text) for picc_init
+    fusion.o(.text) refers to nfc_hal_config.o(.text) for RegTable_Init
+    fusion.o(.text) refers to nfc_hal_dpo.o(.text) for rfalDpoInitialize
+    fusion.o(.text) refers to rfid.o(.text) for rfid_cmd_process
+    fusion.o(.text) refers to emv_contectless.o(.text) for emv_cmd_process
+    fusion.o(.text) refers to nfc_hal_transfer.o(.text) for hal_nfc_write_register
+    fusion.o(.text) refers to fusion.o(.data) for RunMode
+    fusion.o(.text) refers to nfc_hal_config.o(.data) for EMV_TEST
+    fusion.o(.text) refers to nfc_hal_transfer.o(.data) for NFC_DEBUG_LOG
+    main.o(.text) refers to misc.o(.text) for NVIC_Init
+    main.o(.text) refers to mhscpu_sysctrl.o(.text) for SYSCTRL_PLLConfig
+    main.o(.text) refers to uart.o(.text) for uart_Config
+    main.o(.text) refers to nfc_hal_transfer.o(.text) for hal_nfc_init
+    main.o(.text) refers to printf8.o(i.__0printf$8) for __2printf
+    main.o(.text) refers to fusion.o(.text) for ModePrint
+    main.o(.text) refers to nfc_hal_debug.o(.text) for hal_debug_cmd_read
+    main.o(.text) refers to fusion.o(.data) for RunMode
+    optimize.o(.text) refers to optimize.o(.data) for in_carrier
+    pow.o(i.__softfp_pow) refers (Special) to iusefp.o(.text) for __I$use$fp
+    pow.o(i.__softfp_pow) refers to pow.o(i.pow) for pow
+    pow.o(i.pow) refers (Special) to iusefp.o(.text) for __I$use$fp
+    pow.o(i.pow) refers to dunder.o(i.__mathlib_dbl_infnan2) for __mathlib_dbl_infnan2
+    pow.o(i.pow) refers to errno.o(i.__set_errno) for __set_errno
+    pow.o(i.pow) refers to dunder.o(i.__mathlib_dbl_divzero) for __mathlib_dbl_divzero
+    pow.o(i.pow) refers to ddiv.o(.text) for __aeabi_ddiv
+    pow.o(i.pow) refers to sqrt.o(i.sqrt) for sqrt
+    pow.o(i.pow) refers to dmul.o(.text) for __aeabi_dmul
+    pow.o(i.pow) refers to dflti.o(.text) for __aeabi_i2d
+    pow.o(i.pow) refers to dunder.o(i.__mathlib_dbl_invalid) for __mathlib_dbl_invalid
+    pow.o(i.pow) refers to dunder.o(i.__mathlib_dbl_overflow) for __mathlib_dbl_overflow
+    pow.o(i.pow) refers to dunder.o(i.__mathlib_dbl_underflow) for __mathlib_dbl_underflow
+    pow.o(i.pow) refers to dadd.o(.text) for __aeabi_dsub
+    pow.o(i.pow) refers to dscalb.o(.text) for __ARM_scalbn
+    pow.o(i.pow) refers to qnan.o(.constdata) for __mathlib_zero
+    pow.o(i.pow) refers to poly.o(i.__kernel_poly) for __kernel_poly
+    pow.o(i.pow) refers to cdrcmple.o(.text) for __aeabi_cdrcmple
+    pow.o(i.pow) refers to pow.o(.constdata) for .constdata
+    pow.o(i.pow) refers to fpclassify.o(i.__ARM_fpclassify) for __ARM_fpclassify
+    pow.o(.constdata) refers (Special) to iusefp.o(.text) for __I$use$fp
+    pow_x.o(i.____softfp_pow$lsc) refers (Special) to iusefp.o(.text) for __I$use$fp
+    pow_x.o(i.____softfp_pow$lsc) refers to pow_x.o(i.__pow$lsc) for __pow$lsc
+    pow_x.o(i.__pow$lsc) refers (Special) to iusefp.o(.text) for __I$use$fp
+    pow_x.o(i.__pow$lsc) refers to dunder.o(i.__mathlib_dbl_infnan2) for __mathlib_dbl_infnan2
+    pow_x.o(i.__pow$lsc) refers to errno.o(i.__set_errno) for __set_errno
+    pow_x.o(i.__pow$lsc) refers to ddiv.o(.text) for __aeabi_ddiv
+    pow_x.o(i.__pow$lsc) refers to sqrt.o(i.sqrt) for sqrt
+    pow_x.o(i.__pow$lsc) refers to dmul.o(.text) for __aeabi_dmul
+    pow_x.o(i.__pow$lsc) refers to dflti.o(.text) for __aeabi_i2d
+    pow_x.o(i.__pow$lsc) refers to dadd.o(.text) for __aeabi_dsub
+    pow_x.o(i.__pow$lsc) refers to dscalb.o(.text) for __ARM_scalbn
+    pow_x.o(i.__pow$lsc) refers to qnan.o(.constdata) for __mathlib_zero
+    pow_x.o(i.__pow$lsc) refers to poly.o(i.__kernel_poly) for __kernel_poly
+    pow_x.o(i.__pow$lsc) refers to cdrcmple.o(.text) for __aeabi_cdrcmple
+    pow_x.o(i.__pow$lsc) refers to pow_x.o(.constdata) for .constdata
+    pow_x.o(.constdata) refers (Special) to iusefp.o(.text) for __I$use$fp
+    entry.o(.ARM.Collect$$$$00000000) refers (Special) to entry10a.o(.ARM.Collect$$$$0000000D) for __rt_final_cpp
+    entry.o(.ARM.Collect$$$$00000000) refers (Special) to entry11a.o(.ARM.Collect$$$$0000000F) for __rt_final_exit
+    entry.o(.ARM.Collect$$$$00000000) refers (Special) to entry7b.o(.ARM.Collect$$$$00000008) for _main_clock
+    entry.o(.ARM.Collect$$$$00000000) refers (Special) to entry8b.o(.ARM.Collect$$$$0000000A) for _main_cpp_init
+    entry.o(.ARM.Collect$$$$00000000) refers (Special) to entry9a.o(.ARM.Collect$$$$0000000B) for _main_init
+    entry.o(.ARM.Collect$$$$00000000) refers (Special) to entry5.o(.ARM.Collect$$$$00000004) for _main_scatterload
+    entry.o(.ARM.Collect$$$$00000000) refers (Special) to entry2.o(.ARM.Collect$$$$00000001) for _main_stk
+    rand.o(.text) refers to rand.o(.data) for .data
+    printfb.o(i.__0fprintf$bare) refers to printfb.o(i._printf_core) for _printf_core
+    printfb.o(i.__0fprintf$bare) refers to nfc_hal_debug.o(.text) for fputc
+    printfb.o(i.__0printf$bare) refers to printfb.o(i._printf_core) for _printf_core
+    printfb.o(i.__0printf$bare) refers to nfc_hal_debug.o(.text) for fputc
+    printfb.o(i.__0printf$bare) refers to stdout.o(.data) for __stdout
+    printfb.o(i.__0snprintf$bare) refers to printfb.o(i._printf_core) for _printf_core
+    printfb.o(i.__0snprintf$bare) refers to printfb.o(i._snputc) for _snputc
+    printfb.o(i.__0sprintf$bare) refers to printfb.o(i._printf_core) for _printf_core
+    printfb.o(i.__0sprintf$bare) refers to printfb.o(i._sputc) for _sputc
+    printfb.o(i.__0vfprintf$bare) refers to printfb.o(i._printf_core) for _printf_core
+    printfb.o(i.__0vfprintf$bare) refers to nfc_hal_debug.o(.text) for fputc
+    printfb.o(i.__0vprintf$bare) refers to printfb.o(i._printf_core) for _printf_core
+    printfb.o(i.__0vprintf$bare) refers to nfc_hal_debug.o(.text) for fputc
+    printfb.o(i.__0vprintf$bare) refers to stdout.o(.data) for __stdout
+    printfb.o(i.__0vsnprintf$bare) refers to printfb.o(i._printf_core) for _printf_core
+    printfb.o(i.__0vsnprintf$bare) refers to printfb.o(i._snputc) for _snputc
+    printfb.o(i.__0vsprintf$bare) refers to printfb.o(i._printf_core) for _printf_core
+    printfb.o(i.__0vsprintf$bare) refers to printfb.o(i._sputc) for _sputc
+    printf0.o(i.__0fprintf$0) refers to printf0.o(i._printf_core) for _printf_core
+    printf0.o(i.__0fprintf$0) refers to nfc_hal_debug.o(.text) for fputc
+    printf0.o(i.__0printf$0) refers to printf0.o(i._printf_core) for _printf_core
+    printf0.o(i.__0printf$0) refers to nfc_hal_debug.o(.text) for fputc
+    printf0.o(i.__0printf$0) refers to stdout.o(.data) for __stdout
+    printf0.o(i.__0snprintf$0) refers to printf0.o(i._printf_core) for _printf_core
+    printf0.o(i.__0snprintf$0) refers to printf0.o(i._snputc) for _snputc
+    printf0.o(i.__0sprintf$0) refers to printf0.o(i._printf_core) for _printf_core
+    printf0.o(i.__0sprintf$0) refers to printf0.o(i._sputc) for _sputc
+    printf0.o(i.__0vfprintf$0) refers to printf0.o(i._printf_core) for _printf_core
+    printf0.o(i.__0vfprintf$0) refers to nfc_hal_debug.o(.text) for fputc
+    printf0.o(i.__0vprintf$0) refers to printf0.o(i._printf_core) for _printf_core
+    printf0.o(i.__0vprintf$0) refers to nfc_hal_debug.o(.text) for fputc
+    printf0.o(i.__0vprintf$0) refers to stdout.o(.data) for __stdout
+    printf0.o(i.__0vsnprintf$0) refers to printf0.o(i._printf_core) for _printf_core
+    printf0.o(i.__0vsnprintf$0) refers to printf0.o(i._snputc) for _snputc
+    printf0.o(i.__0vsprintf$0) refers to printf0.o(i._printf_core) for _printf_core
+    printf0.o(i.__0vsprintf$0) refers to printf0.o(i._sputc) for _sputc
+    printf1.o(i.__0fprintf$1) refers to printf1.o(i._printf_core) for _printf_core
+    printf1.o(i.__0fprintf$1) refers to nfc_hal_debug.o(.text) for fputc
+    printf1.o(i.__0printf$1) refers to printf1.o(i._printf_core) for _printf_core
+    printf1.o(i.__0printf$1) refers to nfc_hal_debug.o(.text) for fputc
+    printf1.o(i.__0printf$1) refers to stdout.o(.data) for __stdout
+    printf1.o(i.__0snprintf$1) refers to printf1.o(i._printf_core) for _printf_core
+    printf1.o(i.__0snprintf$1) refers to printf1.o(i._snputc) for _snputc
+    printf1.o(i.__0sprintf$1) refers to printf1.o(i._printf_core) for _printf_core
+    printf1.o(i.__0sprintf$1) refers to printf1.o(i._sputc) for _sputc
+    printf1.o(i.__0vfprintf$1) refers to printf1.o(i._printf_core) for _printf_core
+    printf1.o(i.__0vfprintf$1) refers to nfc_hal_debug.o(.text) for fputc
+    printf1.o(i.__0vprintf$1) refers to printf1.o(i._printf_core) for _printf_core
+    printf1.o(i.__0vprintf$1) refers to nfc_hal_debug.o(.text) for fputc
+    printf1.o(i.__0vprintf$1) refers to stdout.o(.data) for __stdout
+    printf1.o(i.__0vsnprintf$1) refers to printf1.o(i._printf_core) for _printf_core
+    printf1.o(i.__0vsnprintf$1) refers to printf1.o(i._snputc) for _snputc
+    printf1.o(i.__0vsprintf$1) refers to printf1.o(i._printf_core) for _printf_core
+    printf1.o(i.__0vsprintf$1) refers to printf1.o(i._sputc) for _sputc
+    printf1.o(i._printf_core) refers to uidiv.o(.text) for __aeabi_uidivmod
+    printf2.o(i.__0fprintf$2) refers to printf2.o(i._printf_core) for _printf_core
+    printf2.o(i.__0fprintf$2) refers to nfc_hal_debug.o(.text) for fputc
+    printf2.o(i.__0printf$2) refers to printf2.o(i._printf_core) for _printf_core
+    printf2.o(i.__0printf$2) refers to nfc_hal_debug.o(.text) for fputc
+    printf2.o(i.__0printf$2) refers to stdout.o(.data) for __stdout
+    printf2.o(i.__0snprintf$2) refers to printf2.o(i._printf_core) for _printf_core
+    printf2.o(i.__0snprintf$2) refers to printf2.o(i._snputc) for _snputc
+    printf2.o(i.__0sprintf$2) refers to printf2.o(i._printf_core) for _printf_core
+    printf2.o(i.__0sprintf$2) refers to printf2.o(i._sputc) for _sputc
+    printf2.o(i.__0vfprintf$2) refers to printf2.o(i._printf_core) for _printf_core
+    printf2.o(i.__0vfprintf$2) refers to nfc_hal_debug.o(.text) for fputc
+    printf2.o(i.__0vprintf$2) refers to printf2.o(i._printf_core) for _printf_core
+    printf2.o(i.__0vprintf$2) refers to nfc_hal_debug.o(.text) for fputc
+    printf2.o(i.__0vprintf$2) refers to stdout.o(.data) for __stdout
+    printf2.o(i.__0vsnprintf$2) refers to printf2.o(i._printf_core) for _printf_core
+    printf2.o(i.__0vsnprintf$2) refers to printf2.o(i._snputc) for _snputc
+    printf2.o(i.__0vsprintf$2) refers to printf2.o(i._printf_core) for _printf_core
+    printf2.o(i.__0vsprintf$2) refers to printf2.o(i._sputc) for _sputc
+    printf3.o(i.__0fprintf$3) refers to printf3.o(i._printf_core) for _printf_core
+    printf3.o(i.__0fprintf$3) refers to nfc_hal_debug.o(.text) for fputc
+    printf3.o(i.__0printf$3) refers to printf3.o(i._printf_core) for _printf_core
+    printf3.o(i.__0printf$3) refers to nfc_hal_debug.o(.text) for fputc
+    printf3.o(i.__0printf$3) refers to stdout.o(.data) for __stdout
+    printf3.o(i.__0snprintf$3) refers to printf3.o(i._printf_core) for _printf_core
+    printf3.o(i.__0snprintf$3) refers to printf3.o(i._snputc) for _snputc
+    printf3.o(i.__0sprintf$3) refers to printf3.o(i._printf_core) for _printf_core
+    printf3.o(i.__0sprintf$3) refers to printf3.o(i._sputc) for _sputc
+    printf3.o(i.__0vfprintf$3) refers to printf3.o(i._printf_core) for _printf_core
+    printf3.o(i.__0vfprintf$3) refers to nfc_hal_debug.o(.text) for fputc
+    printf3.o(i.__0vprintf$3) refers to printf3.o(i._printf_core) for _printf_core
+    printf3.o(i.__0vprintf$3) refers to nfc_hal_debug.o(.text) for fputc
+    printf3.o(i.__0vprintf$3) refers to stdout.o(.data) for __stdout
+    printf3.o(i.__0vsnprintf$3) refers to printf3.o(i._printf_core) for _printf_core
+    printf3.o(i.__0vsnprintf$3) refers to printf3.o(i._snputc) for _snputc
+    printf3.o(i.__0vsprintf$3) refers to printf3.o(i._printf_core) for _printf_core
+    printf3.o(i.__0vsprintf$3) refers to printf3.o(i._sputc) for _sputc
+    printf3.o(i._printf_core) refers to uidiv.o(.text) for __aeabi_uidivmod
+    printf4.o(i.__0fprintf$4) refers to printf4.o(i._printf_core) for _printf_core
+    printf4.o(i.__0fprintf$4) refers to nfc_hal_debug.o(.text) for fputc
+    printf4.o(i.__0printf$4) refers to printf4.o(i._printf_core) for _printf_core
+    printf4.o(i.__0printf$4) refers to nfc_hal_debug.o(.text) for fputc
+    printf4.o(i.__0printf$4) refers to stdout.o(.data) for __stdout
+    printf4.o(i.__0snprintf$4) refers to printf4.o(i._printf_core) for _printf_core
+    printf4.o(i.__0snprintf$4) refers to printf4.o(i._snputc) for _snputc
+    printf4.o(i.__0sprintf$4) refers to printf4.o(i._printf_core) for _printf_core
+    printf4.o(i.__0sprintf$4) refers to printf4.o(i._sputc) for _sputc
+    printf4.o(i.__0vfprintf$4) refers to printf4.o(i._printf_core) for _printf_core
+    printf4.o(i.__0vfprintf$4) refers to nfc_hal_debug.o(.text) for fputc
+    printf4.o(i.__0vprintf$4) refers to printf4.o(i._printf_core) for _printf_core
+    printf4.o(i.__0vprintf$4) refers to nfc_hal_debug.o(.text) for fputc
+    printf4.o(i.__0vprintf$4) refers to stdout.o(.data) for __stdout
+    printf4.o(i.__0vsnprintf$4) refers to printf4.o(i._printf_core) for _printf_core
+    printf4.o(i.__0vsnprintf$4) refers to printf4.o(i._snputc) for _snputc
+    printf4.o(i.__0vsprintf$4) refers to printf4.o(i._printf_core) for _printf_core
+    printf4.o(i.__0vsprintf$4) refers to printf4.o(i._sputc) for _sputc
+    printf4.o(i._printf_core) refers to uldiv.o(.text) for __aeabi_uldivmod
+    printf5.o(i.__0fprintf$5) refers to printf5.o(i._printf_core) for _printf_core
+    printf5.o(i.__0fprintf$5) refers to nfc_hal_debug.o(.text) for fputc
+    printf5.o(i.__0printf$5) refers to printf5.o(i._printf_core) for _printf_core
+    printf5.o(i.__0printf$5) refers to nfc_hal_debug.o(.text) for fputc
+    printf5.o(i.__0printf$5) refers to stdout.o(.data) for __stdout
+    printf5.o(i.__0snprintf$5) refers to printf5.o(i._printf_core) for _printf_core
+    printf5.o(i.__0snprintf$5) refers to printf5.o(i._snputc) for _snputc
+    printf5.o(i.__0sprintf$5) refers to printf5.o(i._printf_core) for _printf_core
+    printf5.o(i.__0sprintf$5) refers to printf5.o(i._sputc) for _sputc
+    printf5.o(i.__0vfprintf$5) refers to printf5.o(i._printf_core) for _printf_core
+    printf5.o(i.__0vfprintf$5) refers to nfc_hal_debug.o(.text) for fputc
+    printf5.o(i.__0vprintf$5) refers to printf5.o(i._printf_core) for _printf_core
+    printf5.o(i.__0vprintf$5) refers to nfc_hal_debug.o(.text) for fputc
+    printf5.o(i.__0vprintf$5) refers to stdout.o(.data) for __stdout
+    printf5.o(i.__0vsnprintf$5) refers to printf5.o(i._printf_core) for _printf_core
+    printf5.o(i.__0vsnprintf$5) refers to printf5.o(i._snputc) for _snputc
+    printf5.o(i.__0vsprintf$5) refers to printf5.o(i._printf_core) for _printf_core
+    printf5.o(i.__0vsprintf$5) refers to printf5.o(i._sputc) for _sputc
+    printf5.o(i._printf_core) refers to uldiv.o(.text) for __aeabi_uldivmod
+    printf6.o(i.__0fprintf$6) refers to printf6.o(i._printf_core) for _printf_core
+    printf6.o(i.__0fprintf$6) refers to nfc_hal_debug.o(.text) for fputc
+    printf6.o(i.__0printf$6) refers to printf6.o(i._printf_core) for _printf_core
+    printf6.o(i.__0printf$6) refers to nfc_hal_debug.o(.text) for fputc
+    printf6.o(i.__0printf$6) refers to stdout.o(.data) for __stdout
+    printf6.o(i.__0snprintf$6) refers to printf6.o(i._printf_core) for _printf_core
+    printf6.o(i.__0snprintf$6) refers to printf6.o(i._snputc) for _snputc
+    printf6.o(i.__0sprintf$6) refers to printf6.o(i._printf_core) for _printf_core
+    printf6.o(i.__0sprintf$6) refers to printf6.o(i._sputc) for _sputc
+    printf6.o(i.__0vfprintf$6) refers to printf6.o(i._printf_core) for _printf_core
+    printf6.o(i.__0vfprintf$6) refers to nfc_hal_debug.o(.text) for fputc
+    printf6.o(i.__0vprintf$6) refers to printf6.o(i._printf_core) for _printf_core
+    printf6.o(i.__0vprintf$6) refers to nfc_hal_debug.o(.text) for fputc
+    printf6.o(i.__0vprintf$6) refers to stdout.o(.data) for __stdout
+    printf6.o(i.__0vsnprintf$6) refers to printf6.o(i._printf_core) for _printf_core
+    printf6.o(i.__0vsnprintf$6) refers to printf6.o(i._snputc) for _snputc
+    printf6.o(i.__0vsprintf$6) refers to printf6.o(i._printf_core) for _printf_core
+    printf6.o(i.__0vsprintf$6) refers to printf6.o(i._sputc) for _sputc
+    printf6.o(i._printf_core) refers to printf6.o(i._printf_pre_padding) for _printf_pre_padding
+    printf6.o(i._printf_core) refers to uidiv.o(.text) for __aeabi_uidivmod
+    printf6.o(i._printf_core) refers to printf6.o(i._printf_post_padding) for _printf_post_padding
+    printf7.o(i.__0fprintf$7) refers to printf7.o(i._printf_core) for _printf_core
+    printf7.o(i.__0fprintf$7) refers to nfc_hal_debug.o(.text) for fputc
+    printf7.o(i.__0printf$7) refers to printf7.o(i._printf_core) for _printf_core
+    printf7.o(i.__0printf$7) refers to nfc_hal_debug.o(.text) for fputc
+    printf7.o(i.__0printf$7) refers to stdout.o(.data) for __stdout
+    printf7.o(i.__0snprintf$7) refers to printf7.o(i._printf_core) for _printf_core
+    printf7.o(i.__0snprintf$7) refers to printf7.o(i._snputc) for _snputc
+    printf7.o(i.__0sprintf$7) refers to printf7.o(i._printf_core) for _printf_core
+    printf7.o(i.__0sprintf$7) refers to printf7.o(i._sputc) for _sputc
+    printf7.o(i.__0vfprintf$7) refers to printf7.o(i._printf_core) for _printf_core
+    printf7.o(i.__0vfprintf$7) refers to nfc_hal_debug.o(.text) for fputc
+    printf7.o(i.__0vprintf$7) refers to printf7.o(i._printf_core) for _printf_core
+    printf7.o(i.__0vprintf$7) refers to nfc_hal_debug.o(.text) for fputc
+    printf7.o(i.__0vprintf$7) refers to stdout.o(.data) for __stdout
+    printf7.o(i.__0vsnprintf$7) refers to printf7.o(i._printf_core) for _printf_core
+    printf7.o(i.__0vsnprintf$7) refers to printf7.o(i._snputc) for _snputc
+    printf7.o(i.__0vsprintf$7) refers to printf7.o(i._printf_core) for _printf_core
+    printf7.o(i.__0vsprintf$7) refers to printf7.o(i._sputc) for _sputc
+    printf7.o(i._printf_core) refers to printf7.o(i._printf_pre_padding) for _printf_pre_padding
+    printf7.o(i._printf_core) refers to uldiv.o(.text) for __aeabi_uldivmod
+    printf7.o(i._printf_core) refers to printf7.o(i._printf_post_padding) for _printf_post_padding
+    printf8.o(i.__0fprintf$8) refers to printf8.o(i._printf_core) for _printf_core
+    printf8.o(i.__0fprintf$8) refers to nfc_hal_debug.o(.text) for fputc
+    printf8.o(i.__0printf$8) refers to printf8.o(i._printf_core) for _printf_core
+    printf8.o(i.__0printf$8) refers to nfc_hal_debug.o(.text) for fputc
+    printf8.o(i.__0printf$8) refers to stdout.o(.data) for __stdout
+    printf8.o(i.__0snprintf$8) refers to printf8.o(i._printf_core) for _printf_core
+    printf8.o(i.__0snprintf$8) refers to printf8.o(i._snputc) for _snputc
+    printf8.o(i.__0sprintf$8) refers to printf8.o(i._printf_core) for _printf_core
+    printf8.o(i.__0sprintf$8) refers to printf8.o(i._sputc) for _sputc
+    printf8.o(i.__0vfprintf$8) refers to printf8.o(i._printf_core) for _printf_core
+    printf8.o(i.__0vfprintf$8) refers to nfc_hal_debug.o(.text) for fputc
+    printf8.o(i.__0vprintf$8) refers to printf8.o(i._printf_core) for _printf_core
+    printf8.o(i.__0vprintf$8) refers to nfc_hal_debug.o(.text) for fputc
+    printf8.o(i.__0vprintf$8) refers to stdout.o(.data) for __stdout
+    printf8.o(i.__0vsnprintf$8) refers to printf8.o(i._printf_core) for _printf_core
+    printf8.o(i.__0vsnprintf$8) refers to printf8.o(i._snputc) for _snputc
+    printf8.o(i.__0vsprintf$8) refers to printf8.o(i._printf_core) for _printf_core
+    printf8.o(i.__0vsprintf$8) refers to printf8.o(i._sputc) for _sputc
+    printf8.o(i._printf_core) refers to printf8.o(i._printf_pre_padding) for _printf_pre_padding
+    printf8.o(i._printf_core) refers to uldiv.o(.text) for __aeabi_uldivmod
+    printf8.o(i._printf_core) refers to printf8.o(i._printf_post_padding) for _printf_post_padding
+    printfa.o(i.__0fprintf) refers (Special) to iusefp.o(.text) for __I$use$fp
+    printfa.o(i.__0fprintf) refers to printfa.o(i._printf_core) for _printf_core
+    printfa.o(i.__0fprintf) refers to nfc_hal_debug.o(.text) for fputc
+    printfa.o(i.__0printf) refers (Special) to iusefp.o(.text) for __I$use$fp
+    printfa.o(i.__0printf) refers to printfa.o(i._printf_core) for _printf_core
+    printfa.o(i.__0printf) refers to nfc_hal_debug.o(.text) for fputc
+    printfa.o(i.__0printf) refers to stdout.o(.data) for __stdout
+    printfa.o(i.__0snprintf) refers (Special) to iusefp.o(.text) for __I$use$fp
+    printfa.o(i.__0snprintf) refers to printfa.o(i._printf_core) for _printf_core
+    printfa.o(i.__0snprintf) refers to printfa.o(i._snputc) for _snputc
+    printfa.o(i.__0sprintf) refers (Special) to iusefp.o(.text) for __I$use$fp
+    printfa.o(i.__0sprintf) refers to printfa.o(i._printf_core) for _printf_core
+    printfa.o(i.__0sprintf) refers to printfa.o(i._sputc) for _sputc
+    printfa.o(i.__0vfprintf) refers (Special) to iusefp.o(.text) for __I$use$fp
+    printfa.o(i.__0vfprintf) refers to printfa.o(i._printf_core) for _printf_core
+    printfa.o(i.__0vfprintf) refers to nfc_hal_debug.o(.text) for fputc
+    printfa.o(i.__0vprintf) refers (Special) to iusefp.o(.text) for __I$use$fp
+    printfa.o(i.__0vprintf) refers to printfa.o(i._printf_core) for _printf_core
+    printfa.o(i.__0vprintf) refers to nfc_hal_debug.o(.text) for fputc
+    printfa.o(i.__0vprintf) refers to stdout.o(.data) for __stdout
+    printfa.o(i.__0vsnprintf) refers (Special) to iusefp.o(.text) for __I$use$fp
+    printfa.o(i.__0vsnprintf) refers to printfa.o(i._printf_core) for _printf_core
+    printfa.o(i.__0vsnprintf) refers to printfa.o(i._snputc) for _snputc
+    printfa.o(i.__0vsprintf) refers (Special) to iusefp.o(.text) for __I$use$fp
+    printfa.o(i.__0vsprintf) refers to printfa.o(i._printf_core) for _printf_core
+    printfa.o(i.__0vsprintf) refers to printfa.o(i._sputc) for _sputc
+    printfa.o(i._fp_digits) refers (Special) to iusefp.o(.text) for __I$use$fp
+    printfa.o(i._fp_digits) refers to dmul.o(.text) for __aeabi_dmul
+    printfa.o(i._fp_digits) refers to ddiv.o(.text) for __aeabi_ddiv
+    printfa.o(i._fp_digits) refers to cdrcmple.o(.text) for __aeabi_cdrcmple
+    printfa.o(i._fp_digits) refers to dadd.o(.text) for __aeabi_dadd
+    printfa.o(i._fp_digits) refers to dfixul.o(.text) for __aeabi_d2ulz
+    printfa.o(i._fp_digits) refers to uldiv.o(.text) for __aeabi_uldivmod
+    printfa.o(i._printf_core) refers (Special) to iusefp.o(.text) for __I$use$fp
+    printfa.o(i._printf_core) refers to printfa.o(i._printf_pre_padding) for _printf_pre_padding
+    printfa.o(i._printf_core) refers to uldiv.o(.text) for __aeabi_uldivmod
+    printfa.o(i._printf_core) refers to printfa.o(i._printf_post_padding) for _printf_post_padding
+    printfa.o(i._printf_core) refers to printfa.o(i._fp_digits) for _fp_digits
+    printfa.o(i._printf_core) refers to uidiv.o(.text) for __aeabi_uidivmod
+    printfa.o(i._printf_post_padding) refers (Special) to iusefp.o(.text) for __I$use$fp
+    printfa.o(i._printf_pre_padding) refers (Special) to iusefp.o(.text) for __I$use$fp
+    printfa.o(i._snputc) refers (Special) to iusefp.o(.text) for __I$use$fp
+    printfa.o(i._sputc) refers (Special) to iusefp.o(.text) for __I$use$fp
+    malloc.o(i.free) refers to mvars.o(.data) for __microlib_freelist
+    malloc.o(i.malloc) refers to mvars.o(.data) for __microlib_freelist_initialised
+    malloc.o(i.malloc) refers to mvars.o(.data) for __microlib_freelist
+    malloc.o(i.malloc) refers to startup_mhscpu.o(HEAP) for __heap_base
+    mallocr.o(i.__free$realloc) refers to mvars.o(.data) for __microlib_freelist
+    mallocr.o(i.__malloc$realloc) refers to mallocr.o(i.internal_alloc) for internal_alloc
+    mallocr.o(i.__malloc$realloc) refers to mvars.o(.data) for __microlib_freelist_initialised
+    mallocr.o(i.__malloc$realloc) refers to startup_mhscpu.o(HEAP) for __heap_base
+    mallocr.o(i.__malloc$realloc) refers to mvars.o(.data) for __microlib_freelist
+    mallocr.o(i.internal_alloc) refers to memmovea.o(.text) for __aeabi_memcpy
+    mallocr.o(i.internal_alloc) refers to mvars.o(.data) for __microlib_freelist
+    mallocr.o(i.realloc) refers to mallocr.o(i.__free$realloc) for __free$realloc
+    mallocr.o(i.realloc) refers to mallocr.o(i.internal_alloc) for internal_alloc
+    mallocr.o(i.realloc) refers to mallocr.o(i.__malloc$realloc) for __malloc$realloc
+    mallocr.o(i.realloc) refers to mvars.o(.data) for __microlib_freelist
+    malloca.o(i.__aligned_malloc) refers to mvars.o(.data) for __microlib_freelist_initialised
+    malloca.o(i.__aligned_malloc) refers to mvars.o(.data) for __microlib_freelist
+    malloca.o(i.__aligned_malloc) refers to startup_mhscpu.o(HEAP) for __heap_base
+    malloca.o(i.__free$memalign) refers to mvars.o(.data) for __microlib_freelist
+    malloca.o(i.__malloc$memalign) refers to malloca.o(i.__aligned_malloc) for __aligned_malloc
+    mallocra.o(i.__aligned_malloc$realloc) refers to mallocra.o(i.internal_alloc) for internal_alloc
+    mallocra.o(i.__aligned_malloc$realloc) refers to mvars.o(.data) for __microlib_freelist_initialised
+    mallocra.o(i.__aligned_malloc$realloc) refers to startup_mhscpu.o(HEAP) for __heap_base
+    mallocra.o(i.__aligned_malloc$realloc) refers to mvars.o(.data) for __microlib_freelist
+    mallocra.o(i.__free$realloc$memalign) refers to mvars.o(.data) for __microlib_freelist
+    mallocra.o(i.__malloc$realloc$memalign) refers to mallocra.o(i.__aligned_malloc$realloc) for __aligned_malloc$realloc
+    mallocra.o(i.__realloc$memalign) refers to mallocra.o(i.__free$realloc$memalign) for __free$realloc$memalign
+    mallocra.o(i.__realloc$memalign) refers to mallocra.o(i.internal_alloc) for internal_alloc
+    mallocra.o(i.__realloc$memalign) refers to mallocra.o(i.__malloc$realloc$memalign) for __malloc$realloc$memalign
+    mallocra.o(i.__realloc$memalign) refers to mvars.o(.data) for __microlib_freelist
+    mallocra.o(i.internal_alloc) refers to memmovea.o(.text) for __aeabi_memcpy
+    mallocra.o(i.internal_alloc) refers to mvars.o(.data) for __microlib_freelist
+    fadd.o(.text) refers (Special) to iusefp.o(.text) for __I$use$fp
+    fadd.o(.text) refers to fepilogue.o(.text) for _float_epilogue
+    fmul.o(.text) refers (Special) to iusefp.o(.text) for __I$use$fp
+    fdiv.o(.text) refers (Special) to iusefp.o(.text) for __I$use$fp
+    fdiv.o(.text) refers to fepilogue.o(.text) for _float_round
+    dadd.o(.text) refers (Special) to iusefp.o(.text) for __I$use$fp
+    dadd.o(.text) refers to llshl.o(.text) for __aeabi_llsl
+    dadd.o(.text) refers to llsshr.o(.text) for __aeabi_lasr
+    dadd.o(.text) refers to depilogue.o(.text) for _double_epilogue
+    dmul.o(.text) refers (Special) to iusefp.o(.text) for __I$use$fp
+    dmul.o(.text) refers to depilogue.o(.text) for _double_epilogue
+    ddiv.o(.text) refers (Special) to iusefp.o(.text) for __I$use$fp
+    ddiv.o(.text) refers to depilogue.o(.text) for _double_round
+    ffltui.o(.text) refers (Special) to iusefp.o(.text) for __I$use$fp
+    ffltui.o(.text) refers to fepilogue.o(.text) for _float_epilogue
+    dflti.o(.text) refers (Special) to iusefp.o(.text) for __I$use$fp
+    dflti.o(.text) refers to depilogue.o(.text) for _double_epilogue
+    dfltui.o(.text) refers (Special) to iusefp.o(.text) for __I$use$fp
+    dfltui.o(.text) refers to depilogue.o(.text) for _double_epilogue
+    ffixui.o(.text) refers (Special) to iusefp.o(.text) for __I$use$fp
+    dfixui.o(.text) refers (Special) to iusefp.o(.text) for __I$use$fp
+    dfixui.o(.text) refers to llushr.o(.text) for __aeabi_llsr
+    cfcmple.o(.text) refers (Special) to iusefp.o(.text) for __I$use$fp
+    cfrcmple.o(.text) refers (Special) to iusefp.o(.text) for __I$use$fp
+    dunder.o(i.__mathlib_dbl_divzero) refers to ddiv.o(.text) for __aeabi_ddiv
+    dunder.o(i.__mathlib_dbl_infnan) refers to dscalb.o(.text) for __ARM_scalbn
+    dunder.o(i.__mathlib_dbl_infnan2) refers to dadd.o(.text) for __aeabi_dadd
+    dunder.o(i.__mathlib_dbl_invalid) refers to ddiv.o(.text) for __aeabi_ddiv
+    dunder.o(i.__mathlib_dbl_overflow) refers to dscalb.o(.text) for __ARM_scalbn
+    dunder.o(i.__mathlib_dbl_posinfnan) refers to dmul.o(.text) for __aeabi_dmul
+    dunder.o(i.__mathlib_dbl_underflow) refers to dscalb.o(.text) for __ARM_scalbn
+    fpclassify.o(i.__ARM_fpclassify) refers (Special) to iusefp.o(.text) for __I$use$fp
+    poly.o(i.__kernel_poly) refers (Special) to iusefp.o(.text) for __I$use$fp
+    poly.o(i.__kernel_poly) refers to dmul.o(.text) for __aeabi_dmul
+    poly.o(i.__kernel_poly) refers to dadd.o(.text) for __aeabi_dadd
+    qnan.o(.constdata) refers (Special) to iusefp.o(.text) for __I$use$fp
+    sqrt.o(i.__softfp_sqrt) refers (Special) to iusefp.o(.text) for __I$use$fp
+    sqrt.o(i.__softfp_sqrt) refers to dsqrt.o(.text) for _dsqrt
+    sqrt.o(i.__softfp_sqrt) refers to errno.o(i.__set_errno) for __set_errno
+    sqrt.o(i.sqrt) refers (Special) to iusefp.o(.text) for __I$use$fp
+    sqrt.o(i.sqrt) refers to dsqrt.o(.text) for _dsqrt
+    sqrt.o(i.sqrt) refers to errno.o(i.__set_errno) for __set_errno
+    sqrt_x.o(i.____softfp_sqrt$lsc) refers (Special) to iusefp.o(.text) for __I$use$fp
+    sqrt_x.o(i.____softfp_sqrt$lsc) refers to cdcmple.o(.text) for __aeabi_cdcmple
+    sqrt_x.o(i.____softfp_sqrt$lsc) refers to errno.o(i.__set_errno) for __set_errno
+    sqrt_x.o(i.____softfp_sqrt$lsc) refers to dsqrt.o(.text) for _dsqrt
+    sqrt_x.o(i.__sqrt$lsc) refers (Special) to iusefp.o(.text) for __I$use$fp
+    sqrt_x.o(i.__sqrt$lsc) refers to cdcmple.o(.text) for __aeabi_cdcmple
+    sqrt_x.o(i.__sqrt$lsc) refers to errno.o(i.__set_errno) for __set_errno
+    sqrt_x.o(i.__sqrt$lsc) refers to dsqrt.o(.text) for _dsqrt
+    entry2.o(.ARM.Collect$$$$00000001) refers to entry2.o(.ARM.Collect$$$$00002712) for __lit__00000000
+    entry2.o(.ARM.Collect$$$$00002712) refers to startup_mhscpu.o(STACK) for __initial_sp
+    entry2.o(__vectab_stack_and_reset_area) refers to startup_mhscpu.o(STACK) for __initial_sp
+    entry2.o(__vectab_stack_and_reset_area) refers to entry.o(.ARM.Collect$$$$00000000) for __main
+    entry5.o(.ARM.Collect$$$$00000004) refers to init.o(.text) for __scatterload
+    entry9a.o(.ARM.Collect$$$$0000000B) refers to main.o(.text) for main
+    entry9b.o(.ARM.Collect$$$$0000000C) refers to main.o(.text) for main
+    uldiv.o(.text) refers to llushr.o(.text) for __aeabi_llsr
+    uldiv.o(.text) refers to llshl.o(.text) for __aeabi_llsl
+    errno.o(i.__aeabi_errno_addr) refers to errno.o(.data) for .data
+    errno.o(i.__read_errno) refers to errno.o(.data) for .data
+    errno.o(i.__set_errno) refers to errno.o(.data) for .data
+    depilogue.o(.text) refers to llshl.o(.text) for __aeabi_llsl
+    depilogue.o(.text) refers to llushr.o(.text) for __aeabi_llsr
+    dfixul.o(.text) refers to llushr.o(.text) for __aeabi_llsr
+    dfixul.o(.text) refers to llshl.o(.text) for __aeabi_llsl
+    init.o(.text) refers to entry5.o(.ARM.Collect$$$$00000004) for __main_after_scatterload
+    dsqrt.o(.text) refers to llushr.o(.text) for __aeabi_llsr
+    dsqrt.o(.text) refers to depilogue.o(.text) for _double_round
+
+
+==============================================================================
+
+Removing Unused input sections from the image.
+
+    Removing system_mhscpu.o(.rev16_text), (4 bytes).
+    Removing system_mhscpu.o(.revsh_text), (4 bytes).
+    Removing mhscpu_gpio.o(.rev16_text), (4 bytes).
+    Removing mhscpu_gpio.o(.revsh_text), (4 bytes).
+    Removing mhscpu_sysctrl.o(.rev16_text), (4 bytes).
+    Removing mhscpu_sysctrl.o(.revsh_text), (4 bytes).
+    Removing mhscpu_uart.o(.rev16_text), (4 bytes).
+    Removing mhscpu_uart.o(.revsh_text), (4 bytes).
+    Removing mhscpu_spi.o(.rev16_text), (4 bytes).
+    Removing mhscpu_spi.o(.revsh_text), (4 bytes).
+    Removing mhscpu_timer.o(.rev16_text), (4 bytes).
+    Removing mhscpu_timer.o(.revsh_text), (4 bytes).
+    Removing misc.o(.rev16_text), (4 bytes).
+    Removing misc.o(.revsh_text), (4 bytes).
+    Removing mhscpu_exti.o(.rev16_text), (4 bytes).
+    Removing mhscpu_exti.o(.revsh_text), (4 bytes).
+    Removing mhscpu_i2c.o(.rev16_text), (4 bytes).
+    Removing mhscpu_i2c.o(.revsh_text), (4 bytes).
+    Removing mhscpu_i2c.o(.text), (2160 bytes).
+    Removing mhscpu_i2c.o(.conststring), (65 bytes).
+    Removing gpio.o(.rev16_text), (4 bytes).
+    Removing gpio.o(.revsh_text), (4 bytes).
+    Removing spi.o(.rev16_text), (4 bytes).
+    Removing spi.o(.revsh_text), (4 bytes).
+    Removing timer.o(.rev16_text), (4 bytes).
+    Removing timer.o(.revsh_text), (4 bytes).
+    Removing uart.o(.rev16_text), (4 bytes).
+    Removing uart.o(.revsh_text), (4 bytes).
+    Removing nfc_hal_config.o(.rev16_text), (4 bytes).
+    Removing nfc_hal_config.o(.revsh_text), (4 bytes).
+    Removing nfc_hal_debug.o(.rev16_text), (4 bytes).
+    Removing nfc_hal_debug.o(.revsh_text), (4 bytes).
+    Removing nfc_hal_transfer.o(.rev16_text), (4 bytes).
+    Removing nfc_hal_transfer.o(.revsh_text), (4 bytes).
+    Removing nfc_hal_dpo.o(.rev16_text), (4 bytes).
+    Removing nfc_hal_dpo.o(.revsh_text), (4 bytes).
+    Removing felica.o(.rev16_text), (4 bytes).
+    Removing felica.o(.revsh_text), (4 bytes).
+    Removing iso14443_4.o(.rev16_text), (4 bytes).
+    Removing iso14443_4.o(.revsh_text), (4 bytes).
+    Removing iso14443a.o(.rev16_text), (4 bytes).
+    Removing iso14443a.o(.revsh_text), (4 bytes).
+    Removing iso14443b.o(.rev16_text), (4 bytes).
+    Removing iso14443b.o(.revsh_text), (4 bytes).
+    Removing iso15693.o(.rev16_text), (4 bytes).
+    Removing iso15693.o(.revsh_text), (4 bytes).
+    Removing mifare.o(.rev16_text), (4 bytes).
+    Removing mifare.o(.revsh_text), (4 bytes).
+    Removing card_emu.o(.rev16_text), (4 bytes).
+    Removing card_emu.o(.revsh_text), (4 bytes).
+    Removing emv_contectless.o(.rev16_text), (4 bytes).
+    Removing emv_contectless.o(.revsh_text), (4 bytes).
+    Removing rfid.o(.rev16_text), (4 bytes).
+    Removing rfid.o(.revsh_text), (4 bytes).
+    Removing fusion.o(.rev16_text), (4 bytes).
+    Removing fusion.o(.revsh_text), (4 bytes).
+    Removing main.o(.rev16_text), (4 bytes).
+    Removing main.o(.revsh_text), (4 bytes).
+    Removing dfixul.o(.text), (48 bytes).
+    Removing cdcmple.o(.text), (48 bytes).
+
+60 unused section(s) (total 2545 bytes) removed from the image.
+
+==============================================================================
+
+Image Symbol Table
+
+    Local Symbols
+
+    Symbol Name                              Value     Ov Type        Size  Object(Section)
+
+    ../clib/../cmprslib/zerorunl2.c          0x00000000   Number         0  __dczerorl2.o ABSOLUTE
+    ../clib/microlib/division.c              0x00000000   Number         0  uldiv.o ABSOLUTE
+    ../clib/microlib/division.c              0x00000000   Number         0  uidiv.o ABSOLUTE
+    ../clib/microlib/errno.c                 0x00000000   Number         0  errno.o ABSOLUTE
+    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry8a.o ABSOLUTE
+    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry11b.o ABSOLUTE
+    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry9b.o ABSOLUTE
+    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry7b.o ABSOLUTE
+    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry2.o ABSOLUTE
+    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry7a.o ABSOLUTE
+    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry5.o ABSOLUTE
+    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry10b.o ABSOLUTE
+    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry.o ABSOLUTE
+    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry8b.o ABSOLUTE
+    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry11a.o ABSOLUTE
+    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry10a.o ABSOLUTE
+    ../clib/microlib/init/entry.s            0x00000000   Number         0  entry9a.o ABSOLUTE
+    ../clib/microlib/longlong.c              0x00000000   Number         0  llshl.o ABSOLUTE
+    ../clib/microlib/longlong.c              0x00000000   Number         0  llushr.o ABSOLUTE
+    ../clib/microlib/longlong.c              0x00000000   Number         0  llsshr.o ABSOLUTE
+    ../clib/microlib/malloc/malloc.c         0x00000000   Number         0  malloca.o ABSOLUTE
+    ../clib/microlib/malloc/malloc.c         0x00000000   Number         0  malloc.o ABSOLUTE
+    ../clib/microlib/malloc/malloc.c         0x00000000   Number         0  mallocr.o ABSOLUTE
+    ../clib/microlib/malloc/malloc.c         0x00000000   Number         0  mallocra.o ABSOLUTE
+    ../clib/microlib/malloc/mvars.c          0x00000000   Number         0  mvars.o ABSOLUTE
+    ../clib/microlib/printf/printf.c         0x00000000   Number         0  printf5.o ABSOLUTE
+    ../clib/microlib/printf/printf.c         0x00000000   Number         0  printf8.o ABSOLUTE
+    ../clib/microlib/printf/printf.c         0x00000000   Number         0  printf6.o ABSOLUTE
+    ../clib/microlib/printf/printf.c         0x00000000   Number         0  printfa.o ABSOLUTE
+    ../clib/microlib/printf/printf.c         0x00000000   Number         0  printf1.o ABSOLUTE
+    ../clib/microlib/printf/printf.c         0x00000000   Number         0  printfb.o ABSOLUTE
+    ../clib/microlib/printf/printf.c         0x00000000   Number         0  printf0.o ABSOLUTE
+    ../clib/microlib/printf/printf.c         0x00000000   Number         0  printf7.o ABSOLUTE
+    ../clib/microlib/printf/printf.c         0x00000000   Number         0  printf2.o ABSOLUTE
+    ../clib/microlib/printf/printf.c         0x00000000   Number         0  printf3.o ABSOLUTE
+    ../clib/microlib/printf/printf.c         0x00000000   Number         0  printf4.o ABSOLUTE
+    ../clib/microlib/printf/stubs.s          0x00000000   Number         0  stubs.o ABSOLUTE
+    ../clib/microlib/stdio/streams.c         0x00000000   Number         0  stdout.o ABSOLUTE
+    ../clib/microlib/stdlib/rand.c           0x00000000   Number         0  rand.o ABSOLUTE
+    ../clib/microlib/string/memcmp.c         0x00000000   Number         0  memcmp.o ABSOLUTE
+    ../clib/microlib/string/memcpy.c         0x00000000   Number         0  memcpya.o ABSOLUTE
+    ../clib/microlib/string/memcpy.c         0x00000000   Number         0  memmovea.o ABSOLUTE
+    ../clib/microlib/string/memcpy.c         0x00000000   Number         0  memcpyb.o ABSOLUTE
+    ../clib/microlib/string/memcpy.c         0x00000000   Number         0  memmoveb.o ABSOLUTE
+    ../clib/microlib/string/memset.c         0x00000000   Number         0  memseta.o ABSOLUTE
+    ../clib/microlib/string/strlen.c         0x00000000   Number         0  strlen.o ABSOLUTE
+    ../clib/microlib/string/strncpy.c        0x00000000   Number         0  strncpy.o ABSOLUTE
+    ../clib/microlib/stubs.s                 0x00000000   Number         0  iusefp.o ABSOLUTE
+    ../fplib/microlib/fpadd.c                0x00000000   Number         0  dadd.o ABSOLUTE
+    ../fplib/microlib/fpadd.c                0x00000000   Number         0  fadd.o ABSOLUTE
+    ../fplib/microlib/fpdiv.c                0x00000000   Number         0  ddiv.o ABSOLUTE
+    ../fplib/microlib/fpdiv.c                0x00000000   Number         0  fdiv.o ABSOLUTE
+    ../fplib/microlib/fpepilogue.c           0x00000000   Number         0  fepilogue.o ABSOLUTE
+    ../fplib/microlib/fpepilogue.c           0x00000000   Number         0  depilogue.o ABSOLUTE
+    ../fplib/microlib/fpfix.c                0x00000000   Number         0  dfixul.o ABSOLUTE
+    ../fplib/microlib/fpfix.c                0x00000000   Number         0  dfixui.o ABSOLUTE
+    ../fplib/microlib/fpfix.c                0x00000000   Number         0  ffixui.o ABSOLUTE
+    ../fplib/microlib/fpflt.c                0x00000000   Number         0  dfltui.o ABSOLUTE
+    ../fplib/microlib/fpflt.c                0x00000000   Number         0  ffltui.o ABSOLUTE
+    ../fplib/microlib/fpflt.c                0x00000000   Number         0  dflti.o ABSOLUTE
+    ../fplib/microlib/fpmul.c                0x00000000   Number         0  fmul.o ABSOLUTE
+    ../fplib/microlib/fpmul.c                0x00000000   Number         0  dmul.o ABSOLUTE
+    ../fplib/microlib/fpscalb.c              0x00000000   Number         0  dscalb.o ABSOLUTE
+    ../fplib/microlib/fpsqrt.c               0x00000000   Number         0  dsqrt.o ABSOLUTE
+    ../mathlib/dunder.c                      0x00000000   Number         0  dunder.o ABSOLUTE
+    ../mathlib/fpclassify.c                  0x00000000   Number         0  fpclassify.o ABSOLUTE
+    ../mathlib/poly.c                        0x00000000   Number         0  poly.o ABSOLUTE
+    ../mathlib/pow.c                         0x00000000   Number         0  pow.o ABSOLUTE
+    ../mathlib/pow.c                         0x00000000   Number         0  pow_x.o ABSOLUTE
+    ../mathlib/qnan.c                        0x00000000   Number         0  qnan.o ABSOLUTE
+    ../mathlib/sqrt.c                        0x00000000   Number         0  sqrt_x.o ABSOLUTE
+    ../mathlib/sqrt.c                        0x00000000   Number         0  sqrt.o ABSOLUTE
+    ..\..\..\boards\mh1902t\Libraries\Device\MegaHunt\mhscpu\Source\ARM\startup_mhscpu.s 0x00000000   Number         0  startup_mhscpu.o ABSOLUTE
+    ..\..\..\boards\mh1902t\Libraries\Device\MegaHunt\mhscpu\Source\system_mhscpu.c 0x00000000   Number         0  system_mhscpu.o ABSOLUTE
+    ..\..\..\boards\mh1902t\Libraries\MHSCPU_Driver\src\mhscpu_exti.c 0x00000000   Number         0  mhscpu_exti.o ABSOLUTE
+    ..\..\..\boards\mh1902t\Libraries\MHSCPU_Driver\src\mhscpu_gpio.c 0x00000000   Number         0  mhscpu_gpio.o ABSOLUTE
+    ..\..\..\boards\mh1902t\Libraries\MHSCPU_Driver\src\mhscpu_i2c.c 0x00000000   Number         0  mhscpu_i2c.o ABSOLUTE
+    ..\..\..\boards\mh1902t\Libraries\MHSCPU_Driver\src\mhscpu_spi.c 0x00000000   Number         0  mhscpu_spi.o ABSOLUTE
+    ..\..\..\boards\mh1902t\Libraries\MHSCPU_Driver\src\mhscpu_sysctrl.c 0x00000000   Number         0  mhscpu_sysctrl.o ABSOLUTE
+    ..\..\..\boards\mh1902t\Libraries\MHSCPU_Driver\src\mhscpu_timer.c 0x00000000   Number         0  mhscpu_timer.o ABSOLUTE
+    ..\..\..\boards\mh1902t\Libraries\MHSCPU_Driver\src\mhscpu_uart.c 0x00000000   Number         0  mhscpu_uart.o ABSOLUTE
+    ..\..\..\boards\mh1902t\Libraries\MHSCPU_Driver\src\misc.c 0x00000000   Number         0  misc.o ABSOLUTE
+    ..\..\..\boards\mh1902t\drivers\gpio.c   0x00000000   Number         0  gpio.o ABSOLUTE
+    ..\..\..\boards\mh1902t\drivers\spi.c    0x00000000   Number         0  spi.o ABSOLUTE
+    ..\..\..\boards\mh1902t\drivers\timer.c  0x00000000   Number         0  timer.o ABSOLUTE
+    ..\..\..\boards\mh1902t\drivers\uart.c   0x00000000   Number         0  uart.o ABSOLUTE
+    ..\..\..\nfc\hal\nfc_hal_config.c        0x00000000   Number         0  nfc_hal_config.o ABSOLUTE
+    ..\..\..\nfc\hal\nfc_hal_debug.c         0x00000000   Number         0  nfc_hal_debug.o ABSOLUTE
+    ..\..\..\nfc\hal\nfc_hal_dpo.c           0x00000000   Number         0  nfc_hal_dpo.o ABSOLUTE
+    ..\..\..\nfc\hal\nfc_hal_transfer.c      0x00000000   Number         0  nfc_hal_transfer.o ABSOLUTE
+    ..\..\..\nfc\lib\optimize.c              0x00000000   Number         0  optimize.o ABSOLUTE
+    ..\..\..\nfc\protocol\card_emu.c         0x00000000   Number         0  card_emu.o ABSOLUTE
+    ..\..\..\nfc\protocol\emv_contectless.c  0x00000000   Number         0  emv_contectless.o ABSOLUTE
+    ..\..\..\nfc\protocol\felica.c           0x00000000   Number         0  felica.o ABSOLUTE
+    ..\..\..\nfc\protocol\iso14443_4.c       0x00000000   Number         0  iso14443_4.o ABSOLUTE
+    ..\..\..\nfc\protocol\iso14443a.c        0x00000000   Number         0  iso14443a.o ABSOLUTE
+    ..\..\..\nfc\protocol\iso14443b.c        0x00000000   Number         0  iso14443b.o ABSOLUTE
+    ..\..\..\nfc\protocol\iso15693.c         0x00000000   Number         0  iso15693.o ABSOLUTE
+    ..\..\..\nfc\protocol\mifare.c           0x00000000   Number         0  mifare.o ABSOLUTE
+    ..\..\..\nfc\protocol\rfid.c             0x00000000   Number         0  rfid.o ABSOLUTE
+    ..\\..\\..\\boards\\mh1902t\\Libraries\\Device\\MegaHunt\\mhscpu\\Source\\system_mhscpu.c 0x00000000   Number         0  system_mhscpu.o ABSOLUTE
+    ..\\..\\..\\boards\\mh1902t\\Libraries\\MHSCPU_Driver\\src\\mhscpu_exti.c 0x00000000   Number         0  mhscpu_exti.o ABSOLUTE
+    ..\\..\\..\\boards\\mh1902t\\Libraries\\MHSCPU_Driver\\src\\mhscpu_gpio.c 0x00000000   Number         0  mhscpu_gpio.o ABSOLUTE
+    ..\\..\\..\\boards\\mh1902t\\Libraries\\MHSCPU_Driver\\src\\mhscpu_i2c.c 0x00000000   Number         0  mhscpu_i2c.o ABSOLUTE
+    ..\\..\\..\\boards\\mh1902t\\Libraries\\MHSCPU_Driver\\src\\mhscpu_spi.c 0x00000000   Number         0  mhscpu_spi.o ABSOLUTE
+    ..\\..\\..\\boards\\mh1902t\\Libraries\\MHSCPU_Driver\\src\\mhscpu_sysctrl.c 0x00000000   Number         0  mhscpu_sysctrl.o ABSOLUTE
+    ..\\..\\..\\boards\\mh1902t\\Libraries\\MHSCPU_Driver\\src\\mhscpu_timer.c 0x00000000   Number         0  mhscpu_timer.o ABSOLUTE
+    ..\\..\\..\\boards\\mh1902t\\Libraries\\MHSCPU_Driver\\src\\mhscpu_uart.c 0x00000000   Number         0  mhscpu_uart.o ABSOLUTE
+    ..\\..\\..\\boards\\mh1902t\\Libraries\\MHSCPU_Driver\\src\\misc.c 0x00000000   Number         0  misc.o ABSOLUTE
+    ..\\..\\..\\boards\\mh1902t\\drivers\\gpio.c 0x00000000   Number         0  gpio.o ABSOLUTE
+    ..\\..\\..\\boards\\mh1902t\\drivers\\spi.c 0x00000000   Number         0  spi.o ABSOLUTE
+    ..\\..\\..\\boards\\mh1902t\\drivers\\timer.c 0x00000000   Number         0  timer.o ABSOLUTE
+    ..\\..\\..\\boards\\mh1902t\\drivers\\uart.c 0x00000000   Number         0  uart.o ABSOLUTE
+    ..\\..\\..\\nfc\\hal\\nfc_hal_config.c   0x00000000   Number         0  nfc_hal_config.o ABSOLUTE
+    ..\\..\\..\\nfc\\hal\\nfc_hal_debug.c    0x00000000   Number         0  nfc_hal_debug.o ABSOLUTE
+    ..\\..\\..\\nfc\\hal\\nfc_hal_dpo.c      0x00000000   Number         0  nfc_hal_dpo.o ABSOLUTE
+    ..\\..\\..\\nfc\\hal\\nfc_hal_transfer.c 0x00000000   Number         0  nfc_hal_transfer.o ABSOLUTE
+    ..\\..\\..\\nfc\\protocol\\card_emu.c    0x00000000   Number         0  card_emu.o ABSOLUTE
+    ..\\..\\..\\nfc\\protocol\\emv_contectless.c 0x00000000   Number         0  emv_contectless.o ABSOLUTE
+    ..\\..\\..\\nfc\\protocol\\felica.c      0x00000000   Number         0  felica.o ABSOLUTE
+    ..\\..\\..\\nfc\\protocol\\iso14443_4.c  0x00000000   Number         0  iso14443_4.o ABSOLUTE
+    ..\\..\\..\\nfc\\protocol\\iso14443a.c   0x00000000   Number         0  iso14443a.o ABSOLUTE
+    ..\\..\\..\\nfc\\protocol\\iso14443b.c   0x00000000   Number         0  iso14443b.o ABSOLUTE
+    ..\\..\\..\\nfc\\protocol\\iso15693.c    0x00000000   Number         0  iso15693.o ABSOLUTE
+    ..\\..\\..\\nfc\\protocol\\mifare.c      0x00000000   Number         0  mifare.o ABSOLUTE
+    ..\\..\\..\\nfc\\protocol\\rfid.c        0x00000000   Number         0  rfid.o ABSOLUTE
+    ..\\user\\fusion.c                       0x00000000   Number         0  fusion.o ABSOLUTE
+    ..\\user\\main.c                         0x00000000   Number         0  main.o ABSOLUTE
+    ..\user\fusion.c                         0x00000000   Number         0  fusion.o ABSOLUTE
+    ..\user\main.c                           0x00000000   Number         0  main.o ABSOLUTE
+    cdcmple.s                                0x00000000   Number         0  cdcmple.o ABSOLUTE
+    cdrcmple.s                               0x00000000   Number         0  cdrcmple.o ABSOLUTE
+    cfcmple.s                                0x00000000   Number         0  cfcmple.o ABSOLUTE
+    cfrcmple.s                               0x00000000   Number         0  cfrcmple.o ABSOLUTE
+    dc.s                                     0x00000000   Number         0  dc.o ABSOLUTE
+    handlers.s                               0x00000000   Number         0  handlers.o ABSOLUTE
+    init.s                                   0x00000000   Number         0  init.o ABSOLUTE
+    RESET                                    0x01001000   Section      188  startup_mhscpu.o(RESET)
+    .ARM.Collect$$$$00000000                 0x010010bc   Section        0  entry.o(.ARM.Collect$$$$00000000)
+    .ARM.Collect$$$$00000001                 0x010010bc   Section        4  entry2.o(.ARM.Collect$$$$00000001)
+    .ARM.Collect$$$$00000004                 0x010010c0   Section        4  entry5.o(.ARM.Collect$$$$00000004)
+    .ARM.Collect$$$$00000008                 0x010010c4   Section        0  entry7b.o(.ARM.Collect$$$$00000008)
+    .ARM.Collect$$$$0000000A                 0x010010c4   Section        0  entry8b.o(.ARM.Collect$$$$0000000A)
+    .ARM.Collect$$$$0000000B                 0x010010c4   Section        8  entry9a.o(.ARM.Collect$$$$0000000B)
+    .ARM.Collect$$$$0000000D                 0x010010cc   Section        0  entry10a.o(.ARM.Collect$$$$0000000D)
+    .ARM.Collect$$$$0000000F                 0x010010cc   Section        0  entry11a.o(.ARM.Collect$$$$0000000F)
+    .ARM.Collect$$$$00002712                 0x010010cc   Section        4  entry2.o(.ARM.Collect$$$$00002712)
+    __lit__00000000                          0x010010cc   Data           4  entry2.o(.ARM.Collect$$$$00002712)
+    .emb_text                                0x010010d0   Section       24  mhscpu_sysctrl.o(.emb_text)
+    .text                                    0x010010e8   Section       56  startup_mhscpu.o(.text)
+    .text                                    0x01001120   Section        0  system_mhscpu.o(.text)
+    .text                                    0x01001160   Section        0  mhscpu_gpio.o(.text)
+    GPIO_GetGPIONum                          0x01001161   Thumb Code    82  mhscpu_gpio.o(.text)
+    .text                                    0x010019cc   Section        0  mhscpu_sysctrl.o(.text)
+    .text                                    0x01001e08   Section        0  mhscpu_uart.o(.text)
+    .text                                    0x010021f8   Section        0  mhscpu_spi.o(.text)
+    SPI_MasterSlaveModeSet                   0x01002233   Thumb Code    40  mhscpu_spi.o(.text)
+    .text                                    0x01002ad4   Section        0  mhscpu_timer.o(.text)
+    .text                                    0x01002da4   Section        0  misc.o(.text)
+    .text                                    0x01002f70   Section        0  mhscpu_exti.o(.text)
+    .text                                    0x01003058   Section        0  gpio.o(.text)
+    .text                                    0x01003180   Section        0  spi.o(.text)
+    .text                                    0x01003288   Section        0  timer.o(.text)
+    .text                                    0x0100338c   Section        0  uart.o(.text)
+    .text                                    0x010035d0   Section        0  nfc_hal_config.o(.text)
+    .text                                    0x01003cac   Section        0  nfc_hal_debug.o(.text)
+    .text                                    0x01003dd0   Section        0  nfc_hal_transfer.o(.text)
+    .text                                    0x01004a0c   Section        0  nfc_hal_dpo.o(.text)
+    .text                                    0x01004bcc   Section        0  felica.o(.text)
+    .text                                    0x01005354   Section        0  iso14443_4.o(.text)
+    .text                                    0x0100585c   Section        0  iso14443a.o(.text)
+    .text                                    0x010061f8   Section        0  iso14443b.o(.text)
+    .text                                    0x0100694c   Section        0  iso15693.o(.text)
+    .text                                    0x0100792c   Section        0  mifare.o(.text)
+    .text                                    0x01007d78   Section        0  card_emu.o(.text)
+    picc_run_state_check                     0x01007d7f   Thumb Code    18  card_emu.o(.text)
+    picc_set_atqa_hbyte                      0x01007e05   Thumb Code    18  card_emu.o(.text)
+    picc_set_atqa_lbyte                      0x01007e17   Thumb Code    20  card_emu.o(.text)
+    picc_get_rx_len                          0x01007e7d   Thumb Code    14  card_emu.o(.text)
+    picc_get_err                             0x01007e8b   Thumb Code    14  card_emu.o(.text)
+    picc_set_halt                            0x01007e99   Thumb Code    22  card_emu.o(.text)
+    picc_set_idle                            0x01007eaf   Thumb Code    22  card_emu.o(.text)
+    picc_event_register                      0x01007ec5   Thumb Code     8  card_emu.o(.text)
+    picc_event_unregister                    0x01007ecd   Thumb Code    10  card_emu.o(.text)
+    picc_get_event                           0x01007ed7   Thumb Code    62  card_emu.o(.text)
+    picc_field_in_callback                   0x01007f15   Thumb Code    16  card_emu.o(.text)
+    picc_field_out_callback                  0x01007f25   Thumb Code    42  card_emu.o(.text)
+    picc_field_in_irq                        0x01007f4f   Thumb Code    48  card_emu.o(.text)
+    picc_field_out_irq                       0x01007f7f   Thumb Code    48  card_emu.o(.text)
+    picc_active_callback                     0x01007faf   Thumb Code    22  card_emu.o(.text)
+    picc_inactive_callback                   0x01007fc5   Thumb Code    34  card_emu.o(.text)
+    picc_active_irq                          0x01007fe7   Thumb Code    62  card_emu.o(.text)
+    picc_err_callback                        0x01008025   Thumb Code    24  card_emu.o(.text)
+    picc_t2t_ack                             0x010080e9   Thumb Code    36  card_emu.o(.text)
+    picc_t2t_nak                             0x0100810d   Thumb Code    36  card_emu.o(.text)
+    picc_t2t_process                         0x01008131   Thumb Code   234  card_emu.o(.text)
+    picc_t4t_deselect                        0x0100824f   Thumb Code    66  card_emu.o(.text)
+    picc_t4t_rats_process                    0x01008525   Thumb Code   192  card_emu.o(.text)
+    picc_t4t_pps_process                     0x010085e5   Thumb Code    66  card_emu.o(.text)
+    picc_t4t_apdu_process                    0x01008887   Thumb Code   166  card_emu.o(.text)
+    picc_t4t_process                         0x0100892d   Thumb Code   134  card_emu.o(.text)
+    picc_rx_irq                              0x01008a95   Thumb Code    50  card_emu.o(.text)
+    .text                                    0x01008c8c   Section        0  emv_contectless.o(.text)
+    hal_nfc_antenna_on                       0x01009ceb   Thumb Code    16  emv_contectless.o(.text)
+    hal_nfc_antenna_off                      0x01009cfb   Thumb Code    16  emv_contectless.o(.text)
+    .text                                    0x01009e34   Section        0  rfid.o(.text)
+    hal_nfc_pcd_reset                        0x0100bfe1   Thumb Code    12  rfid.o(.text)
+    hal_nfc_antenna_on                       0x0100bfed   Thumb Code    16  rfid.o(.text)
+    hal_nfc_antenna_off                      0x0100bffd   Thumb Code    16  rfid.o(.text)
+    .text                                    0x0100c044   Section        0  fusion.o(.text)
+    NVIC_DisableIRQ                          0x0100c161   Thumb Code    18  fusion.o(.text)
+    hal_nfc_pcd_reset                        0x0100c173   Thumb Code    12  fusion.o(.text)
+    .text                                    0x0100c218   Section        0  main.o(.text)
+    .text                                    0x0100c2f0   Section        0  optimize.o(.text)
+    .text                                    0x0100c864   Section        0  rand.o(.text)
+    .text                                    0x0100c888   Section        0  memmovea.o(.text)
+    .text                                    0x0100c8c8   Section        0  memseta.o(.text)
+    .text                                    0x0100c8ec   Section        0  strncpy.o(.text)
+    .text                                    0x0100c904   Section        0  strlen.o(.text)
+    .text                                    0x0100c912   Section        0  memcmp.o(.text)
+    .text                                    0x0100c92c   Section        0  fadd.o(.text)
+    .text                                    0x0100c9dc   Section        0  fmul.o(.text)
+    .text                                    0x0100ca40   Section        0  fdiv.o(.text)
+    .text                                    0x0100cabc   Section        0  dadd.o(.text)
+    .text                                    0x0100cc0a   Section        0  dmul.o(.text)
+    .text                                    0x0100ccee   Section        0  ddiv.o(.text)
+    .text                                    0x0100cdcc   Section        0  ffltui.o(.text)
+    .text                                    0x0100cdd6   Section        0  dflti.o(.text)
+    .text                                    0x0100cdf8   Section        0  dfltui.o(.text)
+    .text                                    0x0100ce12   Section        0  ffixui.o(.text)
+    .text                                    0x0100ce3a   Section        0  dfixui.o(.text)
+    .text                                    0x0100ce6c   Section       20  cfcmple.o(.text)
+    .text                                    0x0100ce80   Section       20  cfrcmple.o(.text)
+    .text                                    0x0100ce94   Section        0  uldiv.o(.text)
+    .text                                    0x0100cef6   Section        0  llshl.o(.text)
+    .text                                    0x0100cf14   Section        0  llushr.o(.text)
+    .text                                    0x0100cf34   Section        0  llsshr.o(.text)
+    .text                                    0x0100cf58   Section        0  iusefp.o(.text)
+    .text                                    0x0100cf58   Section        0  fepilogue.o(.text)
+    .text                                    0x0100cfc6   Section        0  depilogue.o(.text)
+    .text                                    0x0100d080   Section        0  dscalb.o(.text)
+    .text                                    0x0100d0b0   Section       48  cdrcmple.o(.text)
+    .text                                    0x0100d0e0   Section       36  init.o(.text)
+    .text                                    0x0100d104   Section        0  dsqrt.o(.text)
+    .text                                    0x0100d1a6   Section        0  __dczerorl2.o(.text)
+    i.__0printf$8                            0x0100d1fc   Section        0  printf8.o(i.__0printf$8)
+    i.__ARM_fpclassify                       0x0100d21c   Section        0  fpclassify.o(i.__ARM_fpclassify)
+    i.__kernel_poly                          0x0100d244   Section        0  poly.o(i.__kernel_poly)
+    i.__mathlib_dbl_divzero                  0x0100d2f0   Section        0  dunder.o(i.__mathlib_dbl_divzero)
+    i.__mathlib_dbl_infnan2                  0x0100d300   Section        0  dunder.o(i.__mathlib_dbl_infnan2)
+    i.__mathlib_dbl_invalid                  0x0100d304   Section        0  dunder.o(i.__mathlib_dbl_invalid)
+    i.__mathlib_dbl_overflow                 0x0100d310   Section        0  dunder.o(i.__mathlib_dbl_overflow)
+    i.__mathlib_dbl_underflow                0x0100d320   Section        0  dunder.o(i.__mathlib_dbl_underflow)
+    i.__scatterload_copy                     0x0100d330   Section       14  handlers.o(i.__scatterload_copy)
+    i.__scatterload_null                     0x0100d33e   Section        2  handlers.o(i.__scatterload_null)
+    i.__scatterload_zeroinit                 0x0100d340   Section       14  handlers.o(i.__scatterload_zeroinit)
+    i.__set_errno                            0x0100d350   Section        0  errno.o(i.__set_errno)
+    i._printf_core                           0x0100d35c   Section        0  printf8.o(i._printf_core)
+    _printf_core                             0x0100d35d   Thumb Code   996  printf8.o(i._printf_core)
+    i._printf_post_padding                   0x0100d76c   Section        0  printf8.o(i._printf_post_padding)
+    _printf_post_padding                     0x0100d76d   Thumb Code    36  printf8.o(i._printf_post_padding)
+    i._printf_pre_padding                    0x0100d790   Section        0  printf8.o(i._printf_pre_padding)
+    _printf_pre_padding                      0x0100d791   Thumb Code    46  printf8.o(i._printf_pre_padding)
+    i.free                                   0x0100d7c0   Section        0  malloc.o(i.free)
+    i.malloc                                 0x0100d810   Section        0  malloc.o(i.malloc)
+    i.pow                                    0x0100d87c   Section        0  pow.o(i.pow)
+    i.sqrt                                   0x0100e254   Section        0  sqrt.o(i.sqrt)
+    .constdata                               0x0100e2a0   Section       16  mhscpu_gpio.o(.constdata)
+    .constdata                               0x0100e2b0   Section       36  nfc_hal_transfer.o(.constdata)
+    .constdata                               0x0100e2d4   Section       44  card_emu.o(.constdata)
+    .constdata                               0x0100e300   Section       12  rfid.o(.constdata)
+    .constdata                               0x0100e310   Section      136  pow.o(.constdata)
+    bp                                       0x0100e310   Data          16  pow.o(.constdata)
+    dp_h                                     0x0100e320   Data          16  pow.o(.constdata)
+    dp_l                                     0x0100e330   Data          16  pow.o(.constdata)
+    L                                        0x0100e340   Data          48  pow.o(.constdata)
+    P                                        0x0100e370   Data          40  pow.o(.constdata)
+    .constdata                               0x0100e398   Section        8  qnan.o(.constdata)
+    .conststring                             0x0100e3a0   Section       66  mhscpu_gpio.o(.conststring)
+    .conststring                             0x0100e3e4   Section       69  mhscpu_sysctrl.o(.conststring)
+    .conststring                             0x0100e42c   Section       66  mhscpu_uart.o(.conststring)
+    .conststring                             0x0100e470   Section       65  mhscpu_spi.o(.conststring)
+    .conststring                             0x0100e4b4   Section       67  mhscpu_timer.o(.conststring)
+    .conststring                             0x0100e4f8   Section       66  mhscpu_exti.o(.conststring)
+    .data                                    0x20000000   Section        4  system_mhscpu.o(.data)
+    .data                                    0x20000004   Section        8  mhscpu_gpio.o(.data)
+    GPIO_OD_Mark                             0x20000004   Data           8  mhscpu_gpio.o(.data)
+    .data                                    0x2000000c   Section        4  spi.o(.data)
+    NFC_SPI                                  0x2000000c   Data           4  spi.o(.data)
+    .data                                    0x20000010   Section        4  timer.o(.data)
+    .data                                    0x20000014   Section        2  nfc_hal_config.o(.data)
+    .data                                    0x20000016   Section        1  nfc_hal_transfer.o(.data)
+    .data                                    0x20000018   Section       22  nfc_hal_dpo.o(.data)
+    gRfalDpoIsEnabled                        0x20000018   Data           1  nfc_hal_dpo.o(.data)
+    gRfalDpoTableEntries                     0x20000019   Data           1  nfc_hal_dpo.o(.data)
+    gRfalDpoTableEntry                       0x2000001a   Data           1  nfc_hal_dpo.o(.data)
+    dpoTable                                 0x2000001c   Data          18  nfc_hal_dpo.o(.data)
+    .data                                    0x2000002e   Section       36  iso14443a.o(.data)
+    .data                                    0x20000052   Section       36  iso14443b.o(.data)
+    .data                                    0x20000078   Section     1648  card_emu.o(.data)
+    .data                                    0x200006e8   Section      216  emv_contectless.o(.data)
+    .data                                    0x200007c0   Section      364  rfid.o(.data)
+    .data                                    0x2000092c   Section        5  fusion.o(.data)
+    .data                                    0x20000931   Section        5  optimize.o(.data)
+    .data                                    0x20000938   Section        4  rand.o(.data)
+    _rand_state                              0x20000938   Data           4  rand.o(.data)
+    .data                                    0x2000093c   Section        4  stdout.o(.data)
+    .data                                    0x20000940   Section        4  mvars.o(.data)
+    .data                                    0x20000944   Section        4  mvars.o(.data)
+    .data                                    0x20000948   Section        4  errno.o(.data)
+    _errno                                   0x20000948   Data           4  errno.o(.data)
+    .bss                                     0x2000094c   Section     3108  uart.o(.bss)
+    .bss                                     0x20001570   Section      601  nfc_hal_config.o(.bss)
+    .bss                                     0x200017c9   Section     1027  nfc_hal_debug.o(.bss)
+    .bss                                     0x20001bcc   Section       32  nfc_hal_transfer.o(.bss)
+    .bss                                     0x20001bec   Section     1080  card_emu.o(.bss)
+    .bss                                     0x20002024   Section       16  emv_contectless.o(.bss)
+    .bss                                     0x20002034   Section      300  rfid.o(.bss)
+    HEAP                                     0x20002160   Section    16384  startup_mhscpu.o(HEAP)
+    STACK                                    0x20006160   Section     8192  startup_mhscpu.o(STACK)
+
+    Global Symbols
+
+    Symbol Name                              Value     Ov Type        Size  Object(Section)
+
+    BuildAttributes$$THM_ISAv4$P$D$K$B$S$PE$A:L22UL41UL21$X:L11$S22US41US21$IEEE1$IW$USESV6$~STKCKD$USESV7$ENUMINT$~SHL$OTIME$ROPI$IEEEX$EBA8$MICROLIB$REQ8$PRES8$EABIv2 0x00000000   Number         0  anon$$obj.o ABSOLUTE
+    __ARM_use_no_argv                        0x00000000   Number         0  main.o ABSOLUTE
+    _printf_a                                0x00000000   Number         0  stubs.o ABSOLUTE
+    _printf_c                                0x00000000   Number         0  stubs.o ABSOLUTE
+    _printf_charcount                        0x00000000   Number         0  stubs.o ABSOLUTE
+    _printf_d                                0x00000000   Number         0  stubs.o ABSOLUTE
+    _printf_e                                0x00000000   Number         0  stubs.o ABSOLUTE
+    _printf_f                                0x00000000   Number         0  stubs.o ABSOLUTE
+    _printf_flags                            0x00000000   Number         0  stubs.o ABSOLUTE
+    _printf_fp_dec                           0x00000000   Number         0  stubs.o ABSOLUTE
+    _printf_fp_hex                           0x00000000   Number         0  stubs.o ABSOLUTE
+    _printf_g                                0x00000000   Number         0  stubs.o ABSOLUTE
+    _printf_i                                0x00000000   Number         0  stubs.o ABSOLUTE
+    _printf_int_dec                          0x00000000   Number         0  stubs.o ABSOLUTE
+    _printf_l                                0x00000000   Number         0  stubs.o ABSOLUTE
+    _printf_lc                               0x00000000   Number         0  stubs.o ABSOLUTE
+    _printf_ll                               0x00000000   Number         0  stubs.o ABSOLUTE
+    _printf_lld                              0x00000000   Number         0  stubs.o ABSOLUTE
+    _printf_lli                              0x00000000   Number         0  stubs.o ABSOLUTE
+    _printf_llo                              0x00000000   Number         0  stubs.o ABSOLUTE
+    _printf_llu                              0x00000000   Number         0  stubs.o ABSOLUTE
+    _printf_llx                              0x00000000   Number         0  stubs.o ABSOLUTE
+    _printf_longlong_dec                     0x00000000   Number         0  stubs.o ABSOLUTE
+    _printf_longlong_hex                     0x00000000   Number         0  stubs.o ABSOLUTE
+    _printf_longlong_oct                     0x00000000   Number         0  stubs.o ABSOLUTE
+    _printf_ls                               0x00000000   Number         0  stubs.o ABSOLUTE
+    _printf_mbtowc                           0x00000000   Number         0  stubs.o ABSOLUTE
+    _printf_n                                0x00000000   Number         0  stubs.o ABSOLUTE
+    _printf_o                                0x00000000   Number         0  stubs.o ABSOLUTE
+    _printf_p                                0x00000000   Number         0  stubs.o ABSOLUTE
+    _printf_percent                          0x00000000   Number         0  stubs.o ABSOLUTE
+    _printf_pre_padding                      0x00000000   Number         0  stubs.o ABSOLUTE
+    _printf_return_value                     0x00000000   Number         0  stubs.o ABSOLUTE
+    _printf_s                                0x00000000   Number         0  stubs.o ABSOLUTE
+    _printf_sizespec                         0x00000000   Number         0  stubs.o ABSOLUTE
+    _printf_str                              0x00000000   Number         0  stubs.o ABSOLUTE
+    _printf_truncate_signed                  0x00000000   Number         0  stubs.o ABSOLUTE
+    _printf_truncate_unsigned                0x00000000   Number         0  stubs.o ABSOLUTE
+    _printf_u                                0x00000000   Number         0  stubs.o ABSOLUTE
+    _printf_wc                               0x00000000   Number         0  stubs.o ABSOLUTE
+    _printf_wctomb                           0x00000000   Number         0  stubs.o ABSOLUTE
+    _printf_widthprec                        0x00000000   Number         0  stubs.o ABSOLUTE
+    _printf_x                                0x00000000   Number         0  stubs.o ABSOLUTE
+    __cpp_initialize__aeabi_                  - Undefined Weak Reference
+    __cxa_finalize                            - Undefined Weak Reference
+    _clock_init                               - Undefined Weak Reference
+    _microlib_exit                            - Undefined Weak Reference
+    __Vectors_Size                           0x000000bc   Number         0  startup_mhscpu.o ABSOLUTE
+    __Vectors                                0x01001000   Data           4  startup_mhscpu.o(RESET)
+    __Vectors_End                            0x010010bc   Data           0  startup_mhscpu.o(RESET)
+    __main                                   0x010010bd   Thumb Code     0  entry.o(.ARM.Collect$$$$00000000)
+    _main_stk                                0x010010bd   Thumb Code     0  entry2.o(.ARM.Collect$$$$00000001)
+    _main_scatterload                        0x010010c1   Thumb Code     0  entry5.o(.ARM.Collect$$$$00000004)
+    __main_after_scatterload                 0x010010c5   Thumb Code     0  entry5.o(.ARM.Collect$$$$00000004)
+    _main_clock                              0x010010c5   Thumb Code     0  entry7b.o(.ARM.Collect$$$$00000008)
+    _main_cpp_init                           0x010010c5   Thumb Code     0  entry8b.o(.ARM.Collect$$$$0000000A)
+    _main_init                               0x010010c5   Thumb Code     0  entry9a.o(.ARM.Collect$$$$0000000B)
+    __rt_final_cpp                           0x010010cd   Thumb Code     0  entry10a.o(.ARM.Collect$$$$0000000D)
+    __rt_final_exit                          0x010010cd   Thumb Code     0  entry11a.o(.ARM.Collect$$$$0000000F)
+    __asm___16_mhscpu_sysctrl_c_220ebcab__SYSCTRL_Sleep 0x010010d1   Thumb Code    24  mhscpu_sysctrl.o(.emb_text)
+    Reset_Handler                            0x010010e9   Thumb Code    18  startup_mhscpu.o(.text)
+    NMI_Handler                              0x010010fb   Thumb Code     2  startup_mhscpu.o(.text)
+    MemManage_Handler                        0x010010ff   Thumb Code     2  startup_mhscpu.o(.text)
+    BusFault_Handler                         0x01001101   Thumb Code     2  startup_mhscpu.o(.text)
+    UsageFault_Handler                       0x01001103   Thumb Code     2  startup_mhscpu.o(.text)
+    SVC_Handler                              0x01001105   Thumb Code     2  startup_mhscpu.o(.text)
+    DebugMon_Handler                         0x01001107   Thumb Code     2  startup_mhscpu.o(.text)
+    PendSV_Handler                           0x01001109   Thumb Code     2  startup_mhscpu.o(.text)
+    SysTick_Handler                          0x0100110b   Thumb Code     2  startup_mhscpu.o(.text)
+    ADC0_IRQHandler                          0x0100110d   Thumb Code     0  startup_mhscpu.o(.text)
+    CRYPT0_IRQHandler                        0x0100110d   Thumb Code     0  startup_mhscpu.o(.text)
+    DCMI_IRQHandler                          0x0100110d   Thumb Code     0  startup_mhscpu.o(.text)
+    DMA0_IRQHandler                          0x0100110d   Thumb Code     0  startup_mhscpu.o(.text)
+    EXTI0_IRQHandler                         0x0100110d   Thumb Code     0  startup_mhscpu.o(.text)
+    EXTI1_IRQHandler                         0x0100110d   Thumb Code     0  startup_mhscpu.o(.text)
+    EXTI3_IRQHandler                         0x0100110d   Thumb Code     0  startup_mhscpu.o(.text)
+    I2C0_IRQHandler                          0x0100110d   Thumb Code     0  startup_mhscpu.o(.text)
+    IMG_COP_IRQHandler                       0x0100110d   Thumb Code     0  startup_mhscpu.o(.text)
+    LCD_IRQHandler                           0x0100110d   Thumb Code     0  startup_mhscpu.o(.text)
+    MSR_IRQHandler                           0x0100110d   Thumb Code     0  startup_mhscpu.o(.text)
+    RTC_IRQHandler                           0x0100110d   Thumb Code     0  startup_mhscpu.o(.text)
+    SCI0_IRQHandler                          0x0100110d   Thumb Code     0  startup_mhscpu.o(.text)
+    SENSOR_IRQHandler                        0x0100110d   Thumb Code     0  startup_mhscpu.o(.text)
+    SPI0_IRQHandler                          0x0100110d   Thumb Code     0  startup_mhscpu.o(.text)
+    SPI1_IRQHandler                          0x0100110d   Thumb Code     0  startup_mhscpu.o(.text)
+    SPI2_IRQHandler                          0x0100110d   Thumb Code     0  startup_mhscpu.o(.text)
+    SSC_IRQHandler                           0x0100110d   Thumb Code     0  startup_mhscpu.o(.text)
+    TIM0_0_IRQHandler                        0x0100110d   Thumb Code     0  startup_mhscpu.o(.text)
+    TIM0_2_IRQHandler                        0x0100110d   Thumb Code     0  startup_mhscpu.o(.text)
+    TIM0_3_IRQHandler                        0x0100110d   Thumb Code     0  startup_mhscpu.o(.text)
+    TIM0_4_IRQHandler                        0x0100110d   Thumb Code     0  startup_mhscpu.o(.text)
+    TIM0_5_IRQHandler                        0x0100110d   Thumb Code     0  startup_mhscpu.o(.text)
+    TRNG_IRQHandler                          0x0100110d   Thumb Code     0  startup_mhscpu.o(.text)
+    UART1_IRQHandler                         0x0100110d   Thumb Code     0  startup_mhscpu.o(.text)
+    UART2_IRQHandler                         0x0100110d   Thumb Code     0  startup_mhscpu.o(.text)
+    USBDMA_IRQHandler                        0x0100110d   Thumb Code     0  startup_mhscpu.o(.text)
+    USB_IRQHandler                           0x0100110d   Thumb Code     0  startup_mhscpu.o(.text)
+    SystemCoreClockUpdate                    0x01001121   Thumb Code     8  system_mhscpu.o(.text)
+    SystemInit                               0x01001129   Thumb Code    36  system_mhscpu.o(.text)
+    GPIO_DeInit                              0x010011b3   Thumb Code    12  mhscpu_gpio.o(.text)
+    GPIO_PinRemapConfig                      0x010011bf   Thumb Code   248  mhscpu_gpio.o(.text)
+    GPIO_Init                                0x010012b7   Thumb Code   324  mhscpu_gpio.o(.text)
+    GPIO_StructInit                          0x010013fb   Thumb Code    14  mhscpu_gpio.o(.text)
+    GPIO_ReadInputDataBit                    0x01001409   Thumb Code   152  mhscpu_gpio.o(.text)
+    GPIO_ReadInputData                       0x010014a1   Thumb Code    14  mhscpu_gpio.o(.text)
+    GPIO_ReadOutputDataBit                   0x010014af   Thumb Code   170  mhscpu_gpio.o(.text)
+    GPIO_ReadOutputData                      0x01001559   Thumb Code     8  mhscpu_gpio.o(.text)
+    GPIO_SetBits                             0x01001561   Thumb Code   202  mhscpu_gpio.o(.text)
+    GPIO_ResetBits                           0x0100162b   Thumb Code   204  mhscpu_gpio.o(.text)
+    GPIO_WriteBit                            0x010016f7   Thumb Code   168  mhscpu_gpio.o(.text)
+    GPIO_Write                               0x0100179f   Thumb Code   152  mhscpu_gpio.o(.text)
+    GPIO_PullUpCmd                           0x01001837   Thumb Code    88  mhscpu_gpio.o(.text)
+    GPIO_WakeEvenDeInit                      0x0100188f   Thumb Code    10  mhscpu_gpio.o(.text)
+    GPIO_WakeEvenConfig                      0x01001899   Thumb Code   254  mhscpu_gpio.o(.text)
+    GPIO_WakeModeConfig                      0x01001997   Thumb Code    42  mhscpu_gpio.o(.text)
+    SYSCTRL_AHBPeriphClockCmd                0x010019cd   Thumb Code    66  mhscpu_sysctrl.o(.text)
+    SYSCTRL_APBPeriphClockCmd                0x01001a0f   Thumb Code    66  mhscpu_sysctrl.o(.text)
+    SYSCTRL_AHBPeriphResetCmd                0x01001a51   Thumb Code    92  mhscpu_sysctrl.o(.text)
+    SYSCTRL_APBPeriphResetCmd                0x01001aad   Thumb Code    66  mhscpu_sysctrl.o(.text)
+    SYSCTRL_EnterSleep                       0x01001aef   Thumb Code   134  mhscpu_sysctrl.o(.text)
+    SYSCTRL_SYSCLKSourceSelect               0x01001b75   Thumb Code    62  mhscpu_sysctrl.o(.text)
+    SYSCTRL_PLLConfig                        0x01001bb3   Thumb Code   164  mhscpu_sysctrl.o(.text)
+    SYSCTRL_HCLKConfig                       0x01001c57   Thumb Code   130  mhscpu_sysctrl.o(.text)
+    SYSCTRL_PCLKConfig                       0x01001cd9   Thumb Code    78  mhscpu_sysctrl.o(.text)
+    SYSCTRL_GetClocksFreq                    0x01001d27   Thumb Code   126  mhscpu_sysctrl.o(.text)
+    SYSCTRL_HSPIModeSwitch                   0x01001da5   Thumb Code    90  mhscpu_sysctrl.o(.text)
+    UART_DeInit                              0x01001e09   Thumb Code    80  mhscpu_uart.o(.text)
+    UART_Init                                0x01001e59   Thumb Code   208  mhscpu_uart.o(.text)
+    UART_StructInit                          0x01001f29   Thumb Code    18  mhscpu_uart.o(.text)
+    UART_ITConfig                            0x01001f3b   Thumb Code    18  mhscpu_uart.o(.text)
+    UART_SendData                            0x01001f4d   Thumb Code     6  mhscpu_uart.o(.text)
+    UART_ReceiveData                         0x01001f53   Thumb Code     8  mhscpu_uart.o(.text)
+    UART_AutoFlowCtrlCmd                     0x01001f5b   Thumb Code    22  mhscpu_uart.o(.text)
+    UART_SetDTR                              0x01001f71   Thumb Code    10  mhscpu_uart.o(.text)
+    UART_ResetDTR                            0x01001f7b   Thumb Code    10  mhscpu_uart.o(.text)
+    UART_SetRTS                              0x01001f85   Thumb Code    10  mhscpu_uart.o(.text)
+    UART_ResetRTS                            0x01001f8f   Thumb Code    10  mhscpu_uart.o(.text)
+    UART_FIFOInit                            0x01001f99   Thumb Code   124  mhscpu_uart.o(.text)
+    UART_FIFOStructInit                      0x01002015   Thumb Code    20  mhscpu_uart.o(.text)
+    UART_FIFOReset                           0x01002029   Thumb Code    26  mhscpu_uart.o(.text)
+    UART_FIFOCmd                             0x01002043   Thumb Code    30  mhscpu_uart.o(.text)
+    UART_GetLineStatus                       0x01002061   Thumb Code     6  mhscpu_uart.o(.text)
+    UART_GetModemStatus                      0x01002067   Thumb Code     6  mhscpu_uart.o(.text)
+    UART_GetITIdentity                       0x0100206d   Thumb Code     6  mhscpu_uart.o(.text)
+    UART_IsRXFIFOError                       0x01002073   Thumb Code    18  mhscpu_uart.o(.text)
+    UART_IsRXFramingError                    0x01002085   Thumb Code    18  mhscpu_uart.o(.text)
+    UART_IsRXParityError                     0x01002097   Thumb Code    18  mhscpu_uart.o(.text)
+    UART_IsRXOverrunError                    0x010020a9   Thumb Code    18  mhscpu_uart.o(.text)
+    UART_IsRXReceived                        0x010020bb   Thumb Code    18  mhscpu_uart.o(.text)
+    UART_IsTXEmpty                           0x010020cd   Thumb Code    18  mhscpu_uart.o(.text)
+    UART_IsTXHoldingRegisterEmpty            0x010020df   Thumb Code    18  mhscpu_uart.o(.text)
+    UART_IsTXFIFOTrigger                     0x010020f1   Thumb Code    18  mhscpu_uart.o(.text)
+    UART_IsRXFIFOFull                        0x01002103   Thumb Code    18  mhscpu_uart.o(.text)
+    UART_IsRXFIFONotEmpty                    0x01002115   Thumb Code    18  mhscpu_uart.o(.text)
+    UART_IsTXFIFOEmpty                       0x01002127   Thumb Code    18  mhscpu_uart.o(.text)
+    UART_IsTXFIFONotFull                     0x01002139   Thumb Code    18  mhscpu_uart.o(.text)
+    UART_IsBusy                              0x0100214b   Thumb Code    18  mhscpu_uart.o(.text)
+    UART_DMAGenerateSoftAck                  0x0100215d   Thumb Code    14  mhscpu_uart.o(.text)
+    UART_TXHaltCmd                           0x0100216b   Thumb Code    30  mhscpu_uart.o(.text)
+    UART_FIFOAccessModeCmd                   0x01002189   Thumb Code    22  mhscpu_uart.o(.text)
+    UART_FIFOTxRead                          0x0100219f   Thumb Code     8  mhscpu_uart.o(.text)
+    UART_IrDACmd                             0x010021a7   Thumb Code    46  mhscpu_uart.o(.text)
+    UART_SendBreak                           0x010021d5   Thumb Code    14  mhscpu_uart.o(.text)
+    SPI_DeInit                               0x010021f9   Thumb Code    58  mhscpu_spi.o(.text)
+    SPI_Init                                 0x0100225b   Thumb Code   440  mhscpu_spi.o(.text)
+    SPI_StructInit                           0x01002413   Thumb Code    30  mhscpu_spi.o(.text)
+    SPI_Cmd                                  0x01002431   Thumb Code    36  mhscpu_spi.o(.text)
+    SPI_DMAInit                              0x01002455   Thumb Code   118  mhscpu_spi.o(.text)
+    SPI_DMAStructInit                        0x010024cb   Thumb Code    18  mhscpu_spi.o(.text)
+    SPI_DMACmd                               0x010024dd   Thumb Code    62  mhscpu_spi.o(.text)
+    SPI_ITConfig                             0x0100251b   Thumb Code    76  mhscpu_spi.o(.text)
+    SPI_SendData                             0x01002567   Thumb Code     4  mhscpu_spi.o(.text)
+    SPI_ReceiveData                          0x0100256b   Thumb Code     8  mhscpu_spi.o(.text)
+    SPI_DataSizeConfig                       0x01002573   Thumb Code    42  mhscpu_spi.o(.text)
+    SPI_BiDirectionalLineConfig              0x0100259d   Thumb Code    54  mhscpu_spi.o(.text)
+    SPI_GetITStatus                          0x010025d3   Thumb Code    82  mhscpu_spi.o(.text)
+    SPI_ClearITPendingBit                    0x01002625   Thumb Code    76  mhscpu_spi.o(.text)
+    SPI_GetFlagStatus                        0x01002671   Thumb Code    52  mhscpu_spi.o(.text)
+    SPI_GetFlagStatusReg                     0x010026a5   Thumb Code     6  mhscpu_spi.o(.text)
+    SPI_IsBusy                               0x010026ab   Thumb Code    18  mhscpu_spi.o(.text)
+    SPI_IsTXErr                              0x010026bd   Thumb Code    18  mhscpu_spi.o(.text)
+    SPI_IsDataCollisionErr                   0x010026cf   Thumb Code    18  mhscpu_spi.o(.text)
+    SSP_Init                                 0x010026e1   Thumb Code   404  mhscpu_spi.o(.text)
+    SSP_StructInit                           0x01002875   Thumb Code    24  mhscpu_spi.o(.text)
+    NSM_Init                                 0x0100288d   Thumb Code   548  mhscpu_spi.o(.text)
+    NSM_StructInit                           0x01002ab1   Thumb Code    32  mhscpu_spi.o(.text)
+    TIM_DeInit                               0x01002ad5   Thumb Code    20  mhscpu_timer.o(.text)
+    TIM_Cmd                                  0x01002ae9   Thumb Code    78  mhscpu_timer.o(.text)
+    TIM_Init                                 0x01002b37   Thumb Code   100  mhscpu_timer.o(.text)
+    TIM_PWMInit                              0x01002b9b   Thumb Code   140  mhscpu_timer.o(.text)
+    TIM_ModeConfig                           0x01002c27   Thumb Code    82  mhscpu_timer.o(.text)
+    TIM_SetPeriod                            0x01002c79   Thumb Code    10  mhscpu_timer.o(.text)
+    TIM_SetPWMPeriod                         0x01002c83   Thumb Code    20  mhscpu_timer.o(.text)
+    TIM_ITConfig                             0x01002c97   Thumb Code    78  mhscpu_timer.o(.text)
+    TIM_ClearITPendingBit                    0x01002ce5   Thumb Code    16  mhscpu_timer.o(.text)
+    TIM_GetITStatus                          0x01002cf5   Thumb Code    26  mhscpu_timer.o(.text)
+    TIM_GetAllITStatus                       0x01002d0f   Thumb Code     8  mhscpu_timer.o(.text)
+    TIM_GetRawITStatus                       0x01002d17   Thumb Code    22  mhscpu_timer.o(.text)
+    TIM_GetAllRawITStatus                    0x01002d2d   Thumb Code     8  mhscpu_timer.o(.text)
+    TIM_PWMSinglePulseConfig                 0x01002d35   Thumb Code    78  mhscpu_timer.o(.text)
+    TIM_PWMReloadSinglePulse                 0x01002d83   Thumb Code    26  mhscpu_timer.o(.text)
+    NVIC_Init                                0x01002da5   Thumb Code   258  misc.o(.text)
+    NVIC_SetVectorTable                      0x01002ea7   Thumb Code    60  misc.o(.text)
+    SysTick_CLKSourceConfig                  0x01002ee3   Thumb Code    62  misc.o(.text)
+    EXTI_DeInit                              0x01002f71   Thumb Code    30  mhscpu_exti.o(.text)
+    EXTI_LineConfig                          0x01002f8f   Thumb Code   138  mhscpu_exti.o(.text)
+    EXTI_GetITStatus                         0x01003019   Thumb Code    24  mhscpu_exti.o(.text)
+    EXTI_GetITLineStatus                     0x01003031   Thumb Code    12  mhscpu_exti.o(.text)
+    EXTI_ClearITPendingBit                   0x0100303d   Thumb Code    14  mhscpu_exti.o(.text)
+    gpio_config                              0x01003059   Thumb Code   204  gpio.o(.text)
+    led_succ_on                              0x01003125   Thumb Code    14  gpio.o(.text)
+    led_succ_off                             0x01003133   Thumb Code    14  gpio.o(.text)
+    led_fail_on                              0x01003141   Thumb Code    14  gpio.o(.text)
+    led_fail_off                             0x0100314f   Thumb Code    14  gpio.o(.text)
+    set_pcd_power                            0x0100315d   Thumb Code    30  gpio.o(.text)
+    spi_config                               0x01003181   Thumb Code   122  spi.o(.text)
+    spi_transceive                           0x010031fb   Thumb Code   134  spi.o(.text)
+    init_timer0                              0x01003289   Thumb Code    76  timer.o(.text)
+    TIM0_1_IRQHandler                        0x010032d5   Thumb Code    22  timer.o(.text)
+    get_tick                                 0x010032eb   Thumb Code     6  timer.o(.text)
+    get_diff_tick                            0x010032f1   Thumb Code    16  timer.o(.text)
+    mdelay                                   0x01003301   Thumb Code    30  timer.o(.text)
+    is_timeout                               0x0100331f   Thumb Code    30  timer.o(.text)
+    udelay                                   0x0100333d   Thumb Code    66  timer.o(.text)
+    uart_Config                              0x0100338d   Thumb Code    84  uart.o(.text)
+    uart_IsSendFinish                        0x010033e1   Thumb Code    26  uart.o(.text)
+    uart_RecvFlush                           0x010033fb   Thumb Code    46  uart.o(.text)
+    uart_SendChar                            0x01003429   Thumb Code    92  uart.o(.text)
+    uart_SendBuff                            0x01003485   Thumb Code    26  uart.o(.text)
+    uart_RecvChar                            0x0100349f   Thumb Code    92  uart.o(.text)
+    uart_getbytes                            0x010034fb   Thumb Code     8  uart.o(.text)
+    UART0_IRQHandler                         0x01003503   Thumb Code   164  uart.o(.text)
+    uart_SendCharPoll                        0x010035a7   Thumb Code    24  uart.o(.text)
+    hal_nfc_set_register                     0x010035d1   Thumb Code   144  nfc_hal_config.o(.text)
+    hal_nfc_get_register                     0x01003661   Thumb Code   142  nfc_hal_config.o(.text)
+    hal_nfc_bit_set                          0x010036ef   Thumb Code    42  nfc_hal_config.o(.text)
+    hal_nfc_bit_clear                        0x01003719   Thumb Code    42  nfc_hal_config.o(.text)
+    hal_nfc_bit_check                        0x01003743   Thumb Code    42  nfc_hal_config.o(.text)
+    RegTable_Init                            0x0100376d   Thumb Code    26  nfc_hal_config.o(.text)
+    Push_RegConfig                           0x01003787   Thumb Code    72  nfc_hal_config.o(.text)
+    Config_RegConfig                         0x010037cf   Thumb Code   142  nfc_hal_config.o(.text)
+    hal_nfc_config                           0x0100385d   Thumb Code   226  nfc_hal_config.o(.text)
+    htonl                                    0x0100393f   Thumb Code    36  nfc_hal_config.o(.text)
+    ntohl                                    0x01003963   Thumb Code    36  nfc_hal_config.o(.text)
+    pcd_set_tmo                              0x01003987   Thumb Code   118  nfc_hal_config.o(.text)
+    pcd_set_rate                             0x010039fd   Thumb Code   452  nfc_hal_config.o(.text)
+    pcd_delay_sfgi                           0x01003bc1   Thumb Code   114  nfc_hal_config.o(.text)
+    pcd_set_tmo_FWT_n9                       0x01003c33   Thumb Code    36  nfc_hal_config.o(.text)
+    pcd_set_tmo_FWT_ACTVITION                0x01003c57   Thumb Code    38  nfc_hal_config.o(.text)
+    pcd_set_tmo_FWT_ATQB                     0x01003c7d   Thumb Code    40  nfc_hal_config.o(.text)
+    check_sum                                0x01003cad   Thumb Code    26  nfc_hal_debug.o(.text)
+    hal_debug_cmd_recv_handler               0x01003cc7   Thumb Code    48  nfc_hal_debug.o(.text)
+    hal_debug_cmd_read                       0x01003cf7   Thumb Code    90  nfc_hal_debug.o(.text)
+    make_packet                              0x01003d51   Thumb Code    90  nfc_hal_debug.o(.text)
+    fputc                                    0x01003dab   Thumb Code    28  nfc_hal_debug.o(.text)
+    hal_nfc_write_register                   0x01003dd1   Thumb Code    56  nfc_hal_transfer.o(.text)
+    hal_nfc_init                             0x01003e09   Thumb Code    50  nfc_hal_transfer.o(.text)
+    hal_nfc_read_register                    0x01003e3b   Thumb Code    58  nfc_hal_transfer.o(.text)
+    hal_nfc_set_register_bit                 0x01003e75   Thumb Code    26  nfc_hal_transfer.o(.text)
+    hal_nfc_clear_register_bit               0x01003e8f   Thumb Code    26  nfc_hal_transfer.o(.text)
+    pcd_com_transceive                       0x01003ea9   Thumb Code  2820  nfc_hal_transfer.o(.text)
+    pcd_default_info                         0x010049ad   Thumb Code    34  nfc_hal_transfer.o(.text)
+    rfalDpoInitialize                        0x01004a0d   Thumb Code    52  nfc_hal_dpo.o(.text)
+    rfalDpoTableWrite                        0x01004a41   Thumb Code   100  nfc_hal_dpo.o(.text)
+    rfalDpoTableRead                         0x01004aa5   Thumb Code    44  nfc_hal_dpo.o(.text)
+    rfal_dpo_measure                         0x01004ad1   Thumb Code    36  nfc_hal_dpo.o(.text)
+    rfalDpoAdjust                            0x01004af5   Thumb Code   172  nfc_hal_dpo.o(.text)
+    rfalDpoGetCurrentTableEntry              0x01004ba1   Thumb Code    16  nfc_hal_dpo.o(.text)
+    rfalDpoSetEnabled                        0x01004bb1   Thumb Code     6  nfc_hal_dpo.o(.text)
+    rfalDpoIsEnabled                         0x01004bb7   Thumb Code     6  nfc_hal_dpo.o(.text)
+    pcd_set_reqc_tmo                         0x01004bcd   Thumb Code   330  felica.o(.text)
+    pcd_request_c                            0x01004d17   Thumb Code   304  felica.o(.text)
+    pcd_set_felica_tmo                       0x01004e47   Thumb Code   130  felica.o(.text)
+    pcd_req_resp                             0x01004ec9   Thumb Code   140  felica.o(.text)
+    pcd_req_service                          0x01004f55   Thumb Code   308  felica.o(.text)
+    pcd_read_without_encryption              0x01005089   Thumb Code   250  felica.o(.text)
+    pcd_write_without_encryption             0x01005183   Thumb Code   238  felica.o(.text)
+    pcd_req_syscode                          0x01005271   Thumb Code   168  felica.o(.text)
+    ISO14443_4_HalfDuplexExchange            0x01005355   Thumb Code  1184  iso14443_4.o(.text)
+    iso14443_4_deselect                      0x010057f5   Thumb Code    84  iso14443_4.o(.text)
+    pcd_request                              0x0100585d   Thumb Code   214  iso14443a.o(.text)
+    pcd_cascaded_anticoll                    0x01005933   Thumb Code   720  iso14443a.o(.text)
+    pcd_cascaded_select                      0x01005c03   Thumb Code   314  iso14443a.o(.text)
+    pcd_hlta                                 0x01005d3d   Thumb Code   118  iso14443a.o(.text)
+    pcd_rats_a                               0x01005db3   Thumb Code   584  iso14443a.o(.text)
+    pcd_pps_rate                             0x01005ffb   Thumb Code   484  iso14443a.o(.text)
+    pcd_request_b                            0x010061f9   Thumb Code   268  iso14443b.o(.text)
+    pcd_slot_marker                          0x01006305   Thumb Code   142  iso14443b.o(.text)
+    pcd_attri_b                              0x01006393   Thumb Code   306  iso14443b.o(.text)
+    pcd_pps_rate_b                           0x010064c5   Thumb Code   198  iso14443b.o(.text)
+    get_idcard_num                           0x0100658b   Thumb Code   230  iso14443b.o(.text)
+    pcd_halt_b                               0x01006671   Thumb Code   104  iso14443b.o(.text)
+    select_sr                                0x010066d9   Thumb Code   172  iso14443b.o(.text)
+    read_sr176                               0x01006785   Thumb Code   106  iso14443b.o(.text)
+    write_sr176                              0x010067ef   Thumb Code    88  iso14443b.o(.text)
+    protect_sr176                            0x01006847   Thumb Code    86  iso14443b.o(.text)
+    completion_sr                            0x0100689d   Thumb Code    70  iso14443b.o(.text)
+    pcd_set_15693_tmo                        0x0100694d   Thumb Code    48  iso15693.o(.text)
+    pcd_send_eof                             0x0100697d   Thumb Code   142  iso15693.o(.text)
+    pcd_inventory                            0x01006a0b   Thumb Code   996  iso15693.o(.text)
+    pcd_stay_quiet                           0x01006def   Thumb Code    86  iso15693.o(.text)
+    pcd_reset_to_ready                       0x01006e45   Thumb Code    86  iso15693.o(.text)
+    pcd_read_single_block                    0x01006e9b   Thumb Code   212  iso15693.o(.text)
+    pcd_write_single_block                   0x01006f6f   Thumb Code   196  iso15693.o(.text)
+    pcd_lock_block                           0x01007033   Thumb Code   168  iso15693.o(.text)
+    pcd_read_multiple_block                  0x010070db   Thumb Code   396  iso15693.o(.text)
+    pcd_write_multiple_block                 0x01007267   Thumb Code   202  iso15693.o(.text)
+    pcd_select                               0x01007331   Thumb Code   154  iso15693.o(.text)
+    pcd_write_afi                            0x010073cb   Thumb Code   170  iso15693.o(.text)
+    pcd_lock_afi                             0x01007475   Thumb Code   154  iso15693.o(.text)
+    pcd_write_dsfid                          0x0100750f   Thumb Code   170  iso15693.o(.text)
+    pcd_lock_dsfid                           0x010075b9   Thumb Code   156  iso15693.o(.text)
+    pcd_get_system_information               0x01007655   Thumb Code   216  iso15693.o(.text)
+    pcd_get_multiple_block_security_status   0x0100772d   Thumb Code   214  iso15693.o(.text)
+    com_write_read_blocks_and_check          0x01007803   Thumb Code   194  iso15693.o(.text)
+    pcd_auth_state                           0x0100792d   Thumb Code   136  mifare.o(.text)
+    pcd_read                                 0x010079b5   Thumb Code   112  mifare.o(.text)
+    pcd_write                                0x01007a25   Thumb Code   248  mifare.o(.text)
+    pcd_write_ultralight                     0x01007b1d   Thumb Code   144  mifare.o(.text)
+    pcd_valueblock_operation                 0x01007bad   Thumb Code   230  mifare.o(.text)
+    pcd_valueblock_transfer                  0x01007c93   Thumb Code   230  mifare.o(.text)
+    picc_run_state                           0x01007d79   Thumb Code     6  card_emu.o(.text)
+    picc_reset                               0x01007d91   Thumb Code    16  card_emu.o(.text)
+    picc_uid_set                             0x01007da1   Thumb Code   100  card_emu.o(.text)
+    picc_set_rate                            0x01007e2b   Thumb Code    74  card_emu.o(.text)
+    picc_get_rate                            0x01007e75   Thumb Code     8  card_emu.o(.text)
+    picc_write                               0x0100803d   Thumb Code   172  card_emu.o(.text)
+    picc_blk_num_set                         0x0100821b   Thumb Code     8  card_emu.o(.text)
+    picc_blk_num_get                         0x01008223   Thumb Code     8  card_emu.o(.text)
+    picc_check_cid                           0x0100822b   Thumb Code    20  card_emu.o(.text)
+    picc_cid_get                             0x0100823f   Thumb Code     8  card_emu.o(.text)
+    picc_cid_set                             0x01008247   Thumb Code     8  card_emu.o(.text)
+    picc_t4t_send_i                          0x01008291   Thumb Code   114  card_emu.o(.text)
+    picc_t4t_send_r                          0x01008303   Thumb Code    64  card_emu.o(.text)
+    picc_t4t_block_process                   0x01008343   Thumb Code   482  card_emu.o(.text)
+    parse_capdu                              0x01008627   Thumb Code   246  card_emu.o(.text)
+    build_web_uri                            0x0100871d   Thumb Code    70  card_emu.o(.text)
+    init_t4t_entity                          0x01008763   Thumb Code    98  card_emu.o(.text)
+    find_file                                0x010087c5   Thumb Code    54  card_emu.o(.text)
+    handle_select                            0x010087fb   Thumb Code    80  card_emu.o(.text)
+    handle_read                              0x0100884b   Thumb Code    60  card_emu.o(.text)
+    picc_14443_4_enable                      0x010089b3   Thumb Code    64  card_emu.o(.text)
+    picc_rx_callback                         0x010089f3   Thumb Code   162  card_emu.o(.text)
+    picc_init                                0x01008ac7   Thumb Code   246  card_emu.o(.text)
+    picc_event_process                       0x01008bbd   Thumb Code    60  card_emu.o(.text)
+    EXTI2_IRQHandler                         0x01008bf9   Thumb Code   126  card_emu.o(.text)
+    emv_reset_field                          0x01008c8d   Thumb Code    20  emv_contectless.o(.text)
+    emv_power_off_field                      0x01008ca1   Thumb Code    20  emv_contectless.o(.text)
+    emv_remove_picc                          0x01008cb5   Thumb Code   184  emv_contectless.o(.text)
+    emv_loopback                             0x01008d6d   Thumb Code   420  emv_contectless.o(.text)
+    emv_activate_picc                        0x01008f11   Thumb Code   146  emv_contectless.o(.text)
+    emv_anticollision                        0x01008fa3   Thumb Code   792  emv_contectless.o(.text)
+    emv_polling                              0x010092bb   Thumb Code   226  emv_contectless.o(.text)
+    picc_detect                              0x0100939d   Thumb Code    80  emv_contectless.o(.text)
+    emv_contectless                          0x010093ed   Thumb Code    52  emv_contectless.o(.text)
+    emv_transac_b                            0x01009421   Thumb Code   204  emv_contectless.o(.text)
+    emv_transac_a                            0x010094ed   Thumb Code   360  emv_contectless.o(.text)
+    emv_analog_loop                          0x01009655   Thumb Code   360  emv_contectless.o(.text)
+    GetPage                                  0x010097bd   Thumb Code    72  emv_contectless.o(.text)
+    emv_cmd_process                          0x01009805   Thumb Code  1230  emv_contectless.o(.text)
+    emv_task                                 0x01009cd3   Thumb Code    24  emv_contectless.o(.text)
+    init_rfid                                0x01009e35   Thumb Code    30  rfid.o(.text)
+    com_transfer                             0x01009e53   Thumb Code    90  rfid.o(.text)
+    com_lock_dsfid                           0x01009ead   Thumb Code    52  rfid.o(.text)
+    com_write_dsfid                          0x01009ee1   Thumb Code    54  rfid.o(.text)
+    com_lock_afi                             0x01009f17   Thumb Code    52  rfid.o(.text)
+    com_write_afi                            0x01009f4b   Thumb Code    54  rfid.o(.text)
+    com_write_multiple_block                 0x01009f81   Thumb Code    86  rfid.o(.text)
+    com_read_multiple_block                  0x01009fd7   Thumb Code    70  rfid.o(.text)
+    com_lock_block                           0x0100a01d   Thumb Code    54  rfid.o(.text)
+    com_write_single_block                   0x0100a053   Thumb Code    88  rfid.o(.text)
+    com_read_single_block                    0x0100a0ab   Thumb Code   108  rfid.o(.text)
+    com_get_sys_info                         0x0100a117   Thumb Code    76  rfid.o(.text)
+    com_get_block_status                     0x0100a163   Thumb Code   120  rfid.o(.text)
+    com_select                               0x0100a1db   Thumb Code    42  rfid.o(.text)
+    com_reset_to_ready                       0x0100a205   Thumb Code    14  rfid.o(.text)
+    com_stay_quiet                           0x0100a213   Thumb Code   106  rfid.o(.text)
+    com_status_check                         0x0100a27d   Thumb Code    60  rfid.o(.text)
+    com_inventory                            0x0100a2b9   Thumb Code   366  rfid.o(.text)
+    com_reqc                                 0x0100a427   Thumb Code   338  rfid.o(.text)
+    com_mf1_step_write                       0x0100a579   Thumb Code    32  rfid.o(.text)
+    com_mf1_step_read                        0x0100a599   Thumb Code    40  rfid.o(.text)
+    com_mf1_step_auth                        0x0100a5c1   Thumb Code    74  rfid.o(.text)
+    com_value_decrease                       0x0100a60b   Thumb Code    84  rfid.o(.text)
+    com_value_add                            0x0100a65f   Thumb Code   342  rfid.o(.text)
+    statistic_cleared                        0x0100a7b5   Thumb Code    12  rfid.o(.text)
+    com_multi_exchange_test                  0x0100a7c1   Thumb Code   112  rfid.o(.text)
+    com_exchange                             0x0100a831   Thumb Code   124  rfid.o(.text)
+    com_get_idcard_num                       0x0100a8ad   Thumb Code    36  rfid.o(.text)
+    com_complect_sr                          0x0100a8d1   Thumb Code    20  rfid.o(.text)
+    com_protect_sr176                        0x0100a8e5   Thumb Code    32  rfid.o(.text)
+    com_sr176_write                          0x0100a905   Thumb Code    32  rfid.o(.text)
+    com_sr176_read                           0x0100a925   Thumb Code    36  rfid.o(.text)
+    com_select_sr                            0x0100a949   Thumb Code    24  rfid.o(.text)
+    com_halt_b                               0x0100a961   Thumb Code    28  rfid.o(.text)
+    com_typeb_attrib                         0x0100a97d   Thumb Code    30  rfid.o(.text)
+    com_reqb                                 0x0100a99b   Thumb Code   250  rfid.o(.text)
+    com_typea_rats                           0x0100aa95   Thumb Code    52  rfid.o(.text)
+    com_mf0_write                            0x0100aac9   Thumb Code    30  rfid.o(.text)
+    com_mf0_read                             0x0100aae7   Thumb Code    40  rfid.o(.text)
+    com_mf1_value_block                      0x0100ab0f   Thumb Code   230  rfid.o(.text)
+    com_mf1_write                            0x0100abf5   Thumb Code   134  rfid.o(.text)
+    com_mf1_read                             0x0100ac7b   Thumb Code   144  rfid.o(.text)
+    com_halt_a                               0x0100ad0b   Thumb Code    22  rfid.o(.text)
+    com_reqa                                 0x0100ad21   Thumb Code   240  rfid.o(.text)
+    card_operation                           0x0100ae11   Thumb Code   768  rfid.o(.text)
+    polling_reqb                             0x0100b111   Thumb Code   286  rfid.o(.text)
+    statistic_print                          0x0100b22f   Thumb Code   200  rfid.o(.text)
+    bigToLittle                              0x0100b2f7   Thumb Code    44  rfid.o(.text)
+    pcd_lpcd_end                             0x0100b323   Thumb Code    20  rfid.o(.text)
+    pcd_lpcd_config_start                    0x0100b337   Thumb Code   474  rfid.o(.text)
+    rfid_cmd_process                         0x0100b511   Thumb Code   912  rfid.o(.text)
+    pcd_lpcd_check                           0x0100b8a1   Thumb Code    52  rfid.o(.text)
+    rfid_task                                0x0100b8d5   Thumb Code  1792  rfid.o(.text)
+    typea_init                               0x0100bfd5   Thumb Code    12  rfid.o(.text)
+    ModePrint                                0x0100c045   Thumb Code    74  fusion.o(.text)
+    FuncAll_cmd_process                      0x0100c08f   Thumb Code   180  fusion.o(.text)
+    TaskALL                                  0x0100c143   Thumb Code    30  fusion.o(.text)
+    NVIC_Configuration                       0x0100c219   Thumb Code    52  main.o(.text)
+    main                                     0x0100c24d   Thumb Code    78  main.o(.text)
+    HardFault_Handler                        0x0100c29b   Thumb Code     4  main.o(.text)
+    assert_failed                            0x0100c29f   Thumb Code     4  main.o(.text)
+    mh1612s_card_emu_optimize_irq_callback   0x0100c2f1   Thumb Code   860  optimize.o(.text)
+    mh1612s_card_emu_optimize_out_carrier_callback 0x0100c64d   Thumb Code   534  optimize.o(.text)
+    rand                                     0x0100c865   Thumb Code    20  rand.o(.text)
+    srand                                    0x0100c879   Thumb Code     6  rand.o(.text)
+    ___aeabi_memcpy8$move                    0x0100c889   Thumb Code     0  memmovea.o(.text)
+    __aeabi_memcpy                           0x0100c889   Thumb Code    64  memmovea.o(.text)
+    __aeabi_memcpy4                          0x0100c889   Thumb Code     0  memmovea.o(.text)
+    __aeabi_memmove                          0x0100c889   Thumb Code     0  memmovea.o(.text)
+    __aeabi_memmove4                         0x0100c889   Thumb Code     0  memmovea.o(.text)
+    __aeabi_memmove8                         0x0100c889   Thumb Code     0  memmovea.o(.text)
+    __aeabi_memset                           0x0100c8c9   Thumb Code    14  memseta.o(.text)
+    __aeabi_memset4                          0x0100c8c9   Thumb Code     0  memseta.o(.text)
+    __aeabi_memset8                          0x0100c8c9   Thumb Code     0  memseta.o(.text)
+    __aeabi_memclr                           0x0100c8d7   Thumb Code     4  memseta.o(.text)
+    __aeabi_memclr4                          0x0100c8d7   Thumb Code     0  memseta.o(.text)
+    __aeabi_memclr8                          0x0100c8d7   Thumb Code     0  memseta.o(.text)
+    _memset$wrapper                          0x0100c8db   Thumb Code    18  memseta.o(.text)
+    strncpy                                  0x0100c8ed   Thumb Code    24  strncpy.o(.text)
+    strlen                                   0x0100c905   Thumb Code    14  strlen.o(.text)
+    memcmp                                   0x0100c913   Thumb Code    26  memcmp.o(.text)
+    __aeabi_fadd                             0x0100c92d   Thumb Code   164  fadd.o(.text)
+    __aeabi_fsub                             0x0100c9d1   Thumb Code     6  fadd.o(.text)
+    __aeabi_frsub                            0x0100c9d7   Thumb Code     6  fadd.o(.text)
+    __aeabi_fmul                             0x0100c9dd   Thumb Code   100  fmul.o(.text)
+    __aeabi_fdiv                             0x0100ca41   Thumb Code   124  fdiv.o(.text)
+    __aeabi_dadd                             0x0100cabd   Thumb Code   322  dadd.o(.text)
+    __aeabi_dsub                             0x0100cbff   Thumb Code     6  dadd.o(.text)
+    __aeabi_drsub                            0x0100cc05   Thumb Code     6  dadd.o(.text)
+    __aeabi_dmul                             0x0100cc0b   Thumb Code   228  dmul.o(.text)
+    __aeabi_ddiv                             0x0100ccef   Thumb Code   222  ddiv.o(.text)
+    __aeabi_ui2f                             0x0100cdcd   Thumb Code    10  ffltui.o(.text)
+    __aeabi_i2d                              0x0100cdd7   Thumb Code    34  dflti.o(.text)
+    __aeabi_ui2d                             0x0100cdf9   Thumb Code    26  dfltui.o(.text)
+    __aeabi_f2uiz                            0x0100ce13   Thumb Code    40  ffixui.o(.text)
+    __aeabi_d2uiz                            0x0100ce3b   Thumb Code    50  dfixui.o(.text)
+    __aeabi_cfcmpeq                          0x0100ce6d   Thumb Code     0  cfcmple.o(.text)
+    __aeabi_cfcmple                          0x0100ce6d   Thumb Code    20  cfcmple.o(.text)
+    __aeabi_cfrcmple                         0x0100ce81   Thumb Code    20  cfrcmple.o(.text)
+    __aeabi_uldivmod                         0x0100ce95   Thumb Code    98  uldiv.o(.text)
+    __aeabi_llsl                             0x0100cef7   Thumb Code    30  llshl.o(.text)
+    _ll_shift_l                              0x0100cef7   Thumb Code     0  llshl.o(.text)
+    __aeabi_llsr                             0x0100cf15   Thumb Code    32  llushr.o(.text)
+    _ll_ushift_r                             0x0100cf15   Thumb Code     0  llushr.o(.text)
+    __aeabi_lasr                             0x0100cf35   Thumb Code    36  llsshr.o(.text)
+    _ll_sshift_r                             0x0100cf35   Thumb Code     0  llsshr.o(.text)
+    __I$use$fp                               0x0100cf59   Thumb Code     0  iusefp.o(.text)
+    _float_round                             0x0100cf59   Thumb Code    18  fepilogue.o(.text)
+    _float_epilogue                          0x0100cf6b   Thumb Code    92  fepilogue.o(.text)
+    _double_round                            0x0100cfc7   Thumb Code    30  depilogue.o(.text)
+    _double_epilogue                         0x0100cfe5   Thumb Code   156  depilogue.o(.text)
+    __ARM_scalbn                             0x0100d081   Thumb Code    46  dscalb.o(.text)
+    scalbn                                   0x0100d081   Thumb Code     0  dscalb.o(.text)
+    __aeabi_cdrcmple                         0x0100d0b1   Thumb Code    48  cdrcmple.o(.text)
+    __scatterload                            0x0100d0e1   Thumb Code    28  init.o(.text)
+    __scatterload_rt2                        0x0100d0e1   Thumb Code     0  init.o(.text)
+    _dsqrt                                   0x0100d105   Thumb Code   162  dsqrt.o(.text)
+    __decompress                             0x0100d1a7   Thumb Code     0  __dczerorl2.o(.text)
+    __decompress1                            0x0100d1a7   Thumb Code    86  __dczerorl2.o(.text)
+    __0printf$8                              0x0100d1fd   Thumb Code    22  printf8.o(i.__0printf$8)
+    __1printf$8                              0x0100d1fd   Thumb Code     0  printf8.o(i.__0printf$8)
+    __2printf                                0x0100d1fd   Thumb Code     0  printf8.o(i.__0printf$8)
+    __ARM_fpclassify                         0x0100d21d   Thumb Code    40  fpclassify.o(i.__ARM_fpclassify)
+    __kernel_poly                            0x0100d245   Thumb Code   170  poly.o(i.__kernel_poly)
+    __mathlib_dbl_divzero                    0x0100d2f1   Thumb Code    12  dunder.o(i.__mathlib_dbl_divzero)
+    __mathlib_dbl_infnan2                    0x0100d301   Thumb Code     4  dunder.o(i.__mathlib_dbl_infnan2)
+    __mathlib_dbl_invalid                    0x0100d305   Thumb Code    12  dunder.o(i.__mathlib_dbl_invalid)
+    __mathlib_dbl_overflow                   0x0100d311   Thumb Code    14  dunder.o(i.__mathlib_dbl_overflow)
+    __mathlib_dbl_underflow                  0x0100d321   Thumb Code    10  dunder.o(i.__mathlib_dbl_underflow)
+    __scatterload_copy                       0x0100d331   Thumb Code    14  handlers.o(i.__scatterload_copy)
+    __scatterload_null                       0x0100d33f   Thumb Code     2  handlers.o(i.__scatterload_null)
+    __scatterload_zeroinit                   0x0100d341   Thumb Code    14  handlers.o(i.__scatterload_zeroinit)
+    __set_errno                              0x0100d351   Thumb Code     6  errno.o(i.__set_errno)
+    free                                     0x0100d7c1   Thumb Code    76  malloc.o(i.free)
+    malloc                                   0x0100d811   Thumb Code    92  malloc.o(i.malloc)
+    pow                                      0x0100d87d   Thumb Code  2512  pow.o(i.pow)
+    sqrt                                     0x0100e255   Thumb Code    76  sqrt.o(i.sqrt)
+    drv_interface                            0x0100e2b0   Data          36  nfc_hal_transfer.o(.constdata)
+    au16FSD_CODE                             0x0100e2d4   Data          18  card_emu.o(.constdata)
+    __mathlib_zero                           0x0100e398   Data           8  qnan.o(.constdata)
+    Region$$Table$$Base                      0x0100e53c   Number         0  anon$$obj.o(Region$$Table)
+    Region$$Table$$Limit                     0x0100e55c   Number         0  anon$$obj.o(Region$$Table)
+    SystemCoreClock                          0x20000000   Data           4  system_mhscpu.o(.data)
+    g_current_tick                           0x20000010   Data           4  timer.o(.data)
+    EMV_TEST                                 0x20000014   Data           1  nfc_hal_config.o(.data)
+    EMV_DEBUG_LOG                            0x20000015   Data           1  nfc_hal_config.o(.data)
+    NFC_DEBUG_LOG                            0x20000016   Data           1  nfc_hal_transfer.o(.data)
+    gausMaxFrameSizeTable                    0x2000002e   Data          36  iso14443a.o(.data)
+    gausMaxFrameSizeTableb                   0x20000052   Data          36  iso14443b.o(.data)
+    opt_hw                                   0x20000078   Data          20  card_emu.o(.data)
+    t2t_mem                                  0x2000008c   Data         936  card_emu.o(.data)
+    t2t_ver                                  0x20000434   Data           8  card_emu.o(.data)
+    t2t_ecc                                  0x2000043c   Data          32  card_emu.o(.data)
+    picc_configs                             0x2000045c   Data          42  card_emu.o(.data)
+    picc_conf                                0x20000488   Data          68  card_emu.o(.data)
+    picc_run                                 0x200004cc   Data         540  card_emu.o(.data)
+    g_emv_test                               0x200006e8   Data           8  emv_contectless.o(.data)
+    g_emv_runing                             0x200006f0   Data           1  emv_contectless.o(.data)
+    iop_mode_flag                            0x200006f1   Data           1  emv_contectless.o(.data)
+    g_protocol_t_b4                          0x200006f2   Data           1  emv_contectless.o(.data)
+    g_picc_det                               0x200006f3   Data           1  emv_contectless.o(.data)
+    iop_flag                                 0x200006f4   Data           1  emv_contectless.o(.data)
+    presence_check                           0x200006f5   Data           1  emv_contectless.o(.data)
+    suspend_en                               0x200006f6   Data           1  emv_contectless.o(.data)
+    presence_check_timeout_cnt               0x200006f7   Data           1  emv_contectless.o(.data)
+    eot_cmd                                  0x200006f8   Data           1  emv_contectless.o(.data)
+    eot                                      0x200006f9   Data           4  emv_contectless.o(.data)
+    SELECT_PPSE                              0x200006fd   Data          20  emv_contectless.o(.data)
+    EMV_typeA_configs                        0x20000711   Data          87  emv_contectless.o(.data)
+    EMV_typeB_configs                        0x20000768   Data          87  emv_contectless.o(.data)
+    PAGE                                     0x200007bf   Data           1  emv_contectless.o(.data)
+    g_query_mode_felica                      0x200007c0   Data           1  rfid.o(.data)
+    g_query_mode_iso15693                    0x200007c1   Data           1  rfid.o(.data)
+    reqc_cmd                                 0x200007c2   Data           8  rfid.o(.data)
+    felica_num                               0x200007cc   Data           4  rfid.o(.data)
+    iso15693_uid                             0x200007d0   Data           8  rfid.o(.data)
+    g_statistic_refreshed                    0x200007d8   Data           1  rfid.o(.data)
+    g_auto_read_write                        0x200007d9   Data           1  rfid.o(.data)
+    g_auto_read_typeB_id                     0x200007da   Data           1  rfid.o(.data)
+    prama_rate                               0x200007db   Data           1  rfid.o(.data)
+    Test_Block_Init_Data                     0x200007dc   Data           4  rfid.o(.data)
+    Test_Add_Sub_Step                        0x200007e0   Data           4  rfid.o(.data)
+    COS_typeA_configs                        0x200007e4   Data          87  rfid.o(.data)
+    COS_typeB_configs                        0x2000083b   Data          84  rfid.o(.data)
+    typeF_configs                            0x2000088f   Data          66  rfid.o(.data)
+    typeV_configs                            0x200008d1   Data          66  rfid.o(.data)
+    g_15693_polling_conf                     0x20000913   Data           3  rfid.o(.data)
+    g_cos_loop_times                         0x20000918   Data           4  rfid.o(.data)
+    g_cos_loop                               0x2000091c   Data           1  rfid.o(.data)
+    g_execute_once                           0x2000091d   Data           1  rfid.o(.data)
+    g_query_mode                             0x2000091e   Data           1  rfid.o(.data)
+    g_typa_poll                              0x2000091f   Data           1  rfid.o(.data)
+    g_typb_poll                              0x20000920   Data           1  rfid.o(.data)
+    g_need_reconfig                          0x20000921   Data           1  rfid.o(.data)
+    g_polling_cnt                            0x20000924   Data           4  rfid.o(.data)
+    g_lpcd_config_test_start                 0x20000928   Data           1  rfid.o(.data)
+    mifare_poll                              0x20000929   Data           1  rfid.o(.data)
+    mifare_rpolling                          0x2000092a   Data           1  rfid.o(.data)
+    mifare_wpolling                          0x2000092b   Data           1  rfid.o(.data)
+    RunMode                                  0x2000092c   Data           5  fusion.o(.data)
+    crash_config                             0x20000931   Data           3  optimize.o(.data)
+    crash_cnt                                0x20000934   Data           1  optimize.o(.data)
+    in_carrier                               0x20000935   Data           1  optimize.o(.data)
+    __stdout                                 0x2000093c   Data           4  stdout.o(.data)
+    __microlib_freelist                      0x20000940   Data           4  mvars.o(.data)
+    __microlib_freelist_initialised          0x20000944   Data           4  mvars.o(.data)
+    g_uart_param                             0x2000094c   Data        3108  uart.o(.bss)
+    RL                                       0x20001570   Data         601  nfc_hal_config.o(.bss)
+    cmd                                      0x200017c9   Data        1027  nfc_hal_debug.o(.bss)
+    g_pcd_module_info                        0x20001bcc   Data          32  nfc_hal_transfer.o(.bss)
+    t4t_tag                                  0x20001bec   Data        1080  card_emu.o(.bss)
+    g_ATQx                                   0x20002024   Data          16  emv_contectless.o(.bss)
+    g_tag_info                               0x20002034   Data          37  rfid.o(.bss)
+    bTypeV_Info_t                            0x20002059   Data          47  rfid.o(.bss)
+    g_statistics                             0x20002088   Data          76  rfid.o(.bss)
+    prama_ATQB                               0x200020d4   Data          16  rfid.o(.bss)
+    g_lpcd_config                            0x200020e4   Data          32  rfid.o(.bss)
+    g_loop_buf                               0x20002104   Data          60  rfid.o(.bss)
+    g_polling_param                          0x20002140   Data          32  rfid.o(.bss)
+    __heap_base                              0x20002160   Data           0  startup_mhscpu.o(HEAP)
+    __heap_limit                             0x20006160   Data           0  startup_mhscpu.o(HEAP)
+    __initial_sp                             0x20008160   Data           0  startup_mhscpu.o(STACK)
+
+
+
+==============================================================================
+
+Memory Map of the image
+
+  Image Entry point : 0x010010bd
+
+  Load Region LR_IROM1 (Base: 0x01001000, Size: 0x0000dea8, Max: 0x00020000, ABSOLUTE, COMPRESSED[0x0000d77c])
+
+    Execution Region ER_IROM1 (Exec base: 0x01001000, Load base: 0x01001000, Size: 0x0000d55c, Max: 0x00020000, ABSOLUTE)
+
+    Exec Addr    Load Addr    Size         Type   Attr      Idx    E Section Name        Object
+
+    0x01001000   0x01001000   0x000000bc   Data   RO            3    RESET               startup_mhscpu.o
+    0x010010bc   0x010010bc   0x00000000   Code   RO          888  * .ARM.Collect$$$$00000000  mc_w.l(entry.o)
+    0x010010bc   0x010010bc   0x00000004   Code   RO         1252    .ARM.Collect$$$$00000001  mc_w.l(entry2.o)
+    0x010010c0   0x010010c0   0x00000004   Code   RO         1255    .ARM.Collect$$$$00000004  mc_w.l(entry5.o)
+    0x010010c4   0x010010c4   0x00000000   Code   RO         1257    .ARM.Collect$$$$00000008  mc_w.l(entry7b.o)
+    0x010010c4   0x010010c4   0x00000000   Code   RO         1259    .ARM.Collect$$$$0000000A  mc_w.l(entry8b.o)
+    0x010010c4   0x010010c4   0x00000008   Code   RO         1260    .ARM.Collect$$$$0000000B  mc_w.l(entry9a.o)
+    0x010010cc   0x010010cc   0x00000000   Code   RO         1262    .ARM.Collect$$$$0000000D  mc_w.l(entry10a.o)
+    0x010010cc   0x010010cc   0x00000000   Code   RO         1264    .ARM.Collect$$$$0000000F  mc_w.l(entry11a.o)
+    0x010010cc   0x010010cc   0x00000004   Code   RO         1253    .ARM.Collect$$$$00002712  mc_w.l(entry2.o)
+    0x010010d0   0x010010d0   0x00000018   Code   RO          131    .emb_text           mhscpu_sysctrl.o
+    0x010010e8   0x010010e8   0x00000038   Code   RO            4    .text               startup_mhscpu.o
+    0x01001120   0x01001120   0x00000040   Code   RO           12    .text               system_mhscpu.o
+    0x01001160   0x01001160   0x0000086c   Code   RO          103    .text               mhscpu_gpio.o
+    0x010019cc   0x010019cc   0x0000043c   Code   RO          132    .text               mhscpu_sysctrl.o
+    0x01001e08   0x01001e08   0x000003f0   Code   RO          156    .text               mhscpu_uart.o
+    0x010021f8   0x010021f8   0x000008dc   Code   RO          177    .text               mhscpu_spi.o
+    0x01002ad4   0x01002ad4   0x000002d0   Code   RO          198    .text               mhscpu_timer.o
+    0x01002da4   0x01002da4   0x000001cc   Code   RO          219    .text               misc.o
+    0x01002f70   0x01002f70   0x000000e8   Code   RO          243    .text               mhscpu_exti.o
+    0x01003058   0x01003058   0x00000128   Code   RO          288    .text               gpio.o
+    0x01003180   0x01003180   0x00000108   Code   RO          314    .text               spi.o
+    0x01003288   0x01003288   0x00000104   Code   RO          336    .text               timer.o
+    0x0100338c   0x0100338c   0x00000244   Code   RO          362    .text               uart.o
+    0x010035d0   0x010035d0   0x000006dc   Code   RO          402    .text               nfc_hal_config.o
+    0x01003cac   0x01003cac   0x00000124   Code   RO          444    .text               nfc_hal_debug.o
+    0x01003dd0   0x01003dd0   0x00000c3c   Code   RO          481    .text               nfc_hal_transfer.o
+    0x01004a0c   0x01004a0c   0x000001c0   Code   RO          513    .text               nfc_hal_dpo.o
+    0x01004bcc   0x01004bcc   0x00000788   Code   RO          538    .text               felica.o
+    0x01005354   0x01005354   0x00000508   Code   RO          566    .text               iso14443_4.o
+    0x0100585c   0x0100585c   0x0000099c   Code   RO          590    .text               iso14443a.o
+    0x010061f8   0x010061f8   0x00000754   Code   RO          617    .text               iso14443b.o
+    0x0100694c   0x0100694c   0x00000fe0   Code   RO          654    .text               iso15693.o
+    0x0100792c   0x0100792c   0x0000044c   Code   RO          678    .text               mifare.o
+    0x01007d78   0x01007d78   0x00000f14   Code   RO          699    .text               card_emu.o
+    0x01008c8c   0x01008c8c   0x000011a8   Code   RO          734    .text               emv_contectless.o
+    0x01009e34   0x01009e34   0x00002210   Code   RO          763    .text               rfid.o
+    0x0100c044   0x0100c044   0x000001d4   Code   RO          799    .text               fusion.o
+    0x0100c218   0x0100c218   0x000000d8   Code   RO          831    .text               main.o
+    0x0100c2f0   0x0100c2f0   0x00000572   Code   RO          857    .text               optimize.lib(optimize.o)
+    0x0100c862   0x0100c862   0x00000002   PAD
+    0x0100c864   0x0100c864   0x00000024   Code   RO          891    .text               mc_w.l(rand.o)
+    0x0100c888   0x0100c888   0x00000040   Code   RO          896    .text               mc_w.l(memmovea.o)
+    0x0100c8c8   0x0100c8c8   0x00000024   Code   RO          898    .text               mc_w.l(memseta.o)
+    0x0100c8ec   0x0100c8ec   0x00000018   Code   RO          900    .text               mc_w.l(strncpy.o)
+    0x0100c904   0x0100c904   0x0000000e   Code   RO          902    .text               mc_w.l(strlen.o)
+    0x0100c912   0x0100c912   0x0000001a   Code   RO          904    .text               mc_w.l(memcmp.o)
+    0x0100c92c   0x0100c92c   0x000000b0   Code   RO         1199    .text               mf_w.l(fadd.o)
+    0x0100c9dc   0x0100c9dc   0x00000064   Code   RO         1201    .text               mf_w.l(fmul.o)
+    0x0100ca40   0x0100ca40   0x0000007c   Code   RO         1203    .text               mf_w.l(fdiv.o)
+    0x0100cabc   0x0100cabc   0x0000014e   Code   RO         1205    .text               mf_w.l(dadd.o)
+    0x0100cc0a   0x0100cc0a   0x000000e4   Code   RO         1207    .text               mf_w.l(dmul.o)
+    0x0100ccee   0x0100ccee   0x000000de   Code   RO         1209    .text               mf_w.l(ddiv.o)
+    0x0100cdcc   0x0100cdcc   0x0000000a   Code   RO         1211    .text               mf_w.l(ffltui.o)
+    0x0100cdd6   0x0100cdd6   0x00000022   Code   RO         1213    .text               mf_w.l(dflti.o)
+    0x0100cdf8   0x0100cdf8   0x0000001a   Code   RO         1215    .text               mf_w.l(dfltui.o)
+    0x0100ce12   0x0100ce12   0x00000028   Code   RO         1217    .text               mf_w.l(ffixui.o)
+    0x0100ce3a   0x0100ce3a   0x00000032   Code   RO         1219    .text               mf_w.l(dfixui.o)
+    0x0100ce6c   0x0100ce6c   0x00000014   Code   RO         1221    .text               mf_w.l(cfcmple.o)
+    0x0100ce80   0x0100ce80   0x00000014   Code   RO         1223    .text               mf_w.l(cfrcmple.o)
+    0x0100ce94   0x0100ce94   0x00000062   Code   RO         1269    .text               mc_w.l(uldiv.o)
+    0x0100cef6   0x0100cef6   0x0000001e   Code   RO         1271    .text               mc_w.l(llshl.o)
+    0x0100cf14   0x0100cf14   0x00000020   Code   RO         1273    .text               mc_w.l(llushr.o)
+    0x0100cf34   0x0100cf34   0x00000024   Code   RO         1275    .text               mc_w.l(llsshr.o)
+    0x0100cf58   0x0100cf58   0x00000000   Code   RO         1286    .text               mc_w.l(iusefp.o)
+    0x0100cf58   0x0100cf58   0x0000006e   Code   RO         1287    .text               mf_w.l(fepilogue.o)
+    0x0100cfc6   0x0100cfc6   0x000000ba   Code   RO         1289    .text               mf_w.l(depilogue.o)
+    0x0100d080   0x0100d080   0x0000002e   Code   RO         1291    .text               mf_w.l(dscalb.o)
+    0x0100d0ae   0x0100d0ae   0x00000002   PAD
+    0x0100d0b0   0x0100d0b0   0x00000030   Code   RO         1295    .text               mf_w.l(cdrcmple.o)
+    0x0100d0e0   0x0100d0e0   0x00000024   Code   RO         1297    .text               mc_w.l(init.o)
+    0x0100d104   0x0100d104   0x000000a2   Code   RO         1299    .text               mf_w.l(dsqrt.o)
+    0x0100d1a6   0x0100d1a6   0x00000056   Code   RO         1311    .text               mc_w.l(__dczerorl2.o)
+    0x0100d1fc   0x0100d1fc   0x00000020   Code   RO         1117    i.__0printf$8       mc_w.l(printf8.o)
+    0x0100d21c   0x0100d21c   0x00000028   Code   RO         1239    i.__ARM_fpclassify  m_ws.l(fpclassify.o)
+    0x0100d244   0x0100d244   0x000000aa   Code   RO         1241    i.__kernel_poly     m_ws.l(poly.o)
+    0x0100d2ee   0x0100d2ee   0x00000002   PAD
+    0x0100d2f0   0x0100d2f0   0x00000010   Code   RO         1225    i.__mathlib_dbl_divzero  m_ws.l(dunder.o)
+    0x0100d300   0x0100d300   0x00000004   Code   RO         1227    i.__mathlib_dbl_infnan2  m_ws.l(dunder.o)
+    0x0100d304   0x0100d304   0x0000000c   Code   RO         1228    i.__mathlib_dbl_invalid  m_ws.l(dunder.o)
+    0x0100d310   0x0100d310   0x0000000e   Code   RO         1229    i.__mathlib_dbl_overflow  m_ws.l(dunder.o)
+    0x0100d31e   0x0100d31e   0x00000002   PAD
+    0x0100d320   0x0100d320   0x00000010   Code   RO         1231    i.__mathlib_dbl_underflow  m_ws.l(dunder.o)
+    0x0100d330   0x0100d330   0x0000000e   Code   RO         1305    i.__scatterload_copy  mc_w.l(handlers.o)
+    0x0100d33e   0x0100d33e   0x00000002   Code   RO         1306    i.__scatterload_null  mc_w.l(handlers.o)
+    0x0100d340   0x0100d340   0x0000000e   Code   RO         1307    i.__scatterload_zeroinit  mc_w.l(handlers.o)
+    0x0100d34e   0x0100d34e   0x00000002   PAD
+    0x0100d350   0x0100d350   0x0000000c   Code   RO         1281    i.__set_errno       mc_w.l(errno.o)
+    0x0100d35c   0x0100d35c   0x00000410   Code   RO         1124    i._printf_core      mc_w.l(printf8.o)
+    0x0100d76c   0x0100d76c   0x00000024   Code   RO         1125    i._printf_post_padding  mc_w.l(printf8.o)
+    0x0100d790   0x0100d790   0x0000002e   Code   RO         1126    i._printf_pre_padding  mc_w.l(printf8.o)
+    0x0100d7be   0x0100d7be   0x00000002   PAD
+    0x0100d7c0   0x0100d7c0   0x00000050   Code   RO         1171    i.free              mc_w.l(malloc.o)
+    0x0100d810   0x0100d810   0x0000006c   Code   RO         1172    i.malloc            mc_w.l(malloc.o)
+    0x0100d87c   0x0100d87c   0x000009d8   Code   RO          879    i.pow               m_ws.l(pow.o)
+    0x0100e254   0x0100e254   0x0000004c   Code   RO         1245    i.sqrt              m_ws.l(sqrt.o)
+    0x0100e2a0   0x0100e2a0   0x00000010   Data   RO          104    .constdata          mhscpu_gpio.o
+    0x0100e2b0   0x0100e2b0   0x00000024   Data   RO          483    .constdata          nfc_hal_transfer.o
+    0x0100e2d4   0x0100e2d4   0x0000002c   Data   RO          701    .constdata          card_emu.o
+    0x0100e300   0x0100e300   0x0000000c   Data   RO          765    .constdata          rfid.o
+    0x0100e30c   0x0100e30c   0x00000004   PAD
+    0x0100e310   0x0100e310   0x00000088   Data   RO          880    .constdata          m_ws.l(pow.o)
+    0x0100e398   0x0100e398   0x00000008   Data   RO         1243    .constdata          m_ws.l(qnan.o)
+    0x0100e3a0   0x0100e3a0   0x00000042   Data   RO          105    .conststring        mhscpu_gpio.o
+    0x0100e3e2   0x0100e3e2   0x00000002   PAD
+    0x0100e3e4   0x0100e3e4   0x00000045   Data   RO          133    .conststring        mhscpu_sysctrl.o
+    0x0100e429   0x0100e429   0x00000003   PAD
+    0x0100e42c   0x0100e42c   0x00000042   Data   RO          157    .conststring        mhscpu_uart.o
+    0x0100e46e   0x0100e46e   0x00000002   PAD
+    0x0100e470   0x0100e470   0x00000041   Data   RO          178    .conststring        mhscpu_spi.o
+    0x0100e4b1   0x0100e4b1   0x00000003   PAD
+    0x0100e4b4   0x0100e4b4   0x00000043   Data   RO          199    .conststring        mhscpu_timer.o
+    0x0100e4f7   0x0100e4f7   0x00000001   PAD
+    0x0100e4f8   0x0100e4f8   0x00000042   Data   RO          244    .conststring        mhscpu_exti.o
+    0x0100e53a   0x0100e53a   0x00000002   PAD
+    0x0100e53c   0x0100e53c   0x00000020   Data   RO         1303    Region$$Table       anon$$obj.o
+
+
+    Execution Region RW_IRAM1 (Exec base: 0x20000000, Load base: 0x0100e55c, Size: 0x00008160, Max: 0x00010000, ABSOLUTE, COMPRESSED[0x00000220])
+
+    Exec Addr    Load Addr    Size         Type   Attr      Idx    E Section Name        Object
+
+    0x20000000   COMPRESSED   0x00000004   Data   RW           13    .data               system_mhscpu.o
+    0x20000004   COMPRESSED   0x00000008   Data   RW          106    .data               mhscpu_gpio.o
+    0x2000000c   COMPRESSED   0x00000004   Data   RW          315    .data               spi.o
+    0x20000010   COMPRESSED   0x00000004   Data   RW          337    .data               timer.o
+    0x20000014   COMPRESSED   0x00000002   Data   RW          404    .data               nfc_hal_config.o
+    0x20000016   COMPRESSED   0x00000001   Data   RW          484    .data               nfc_hal_transfer.o
+    0x20000017   COMPRESSED   0x00000001   PAD
+    0x20000018   COMPRESSED   0x00000016   Data   RW          514    .data               nfc_hal_dpo.o
+    0x2000002e   COMPRESSED   0x00000024   Data   RW          591    .data               iso14443a.o
+    0x20000052   COMPRESSED   0x00000024   Data   RW          618    .data               iso14443b.o
+    0x20000076   COMPRESSED   0x00000002   PAD
+    0x20000078   COMPRESSED   0x00000670   Data   RW          702    .data               card_emu.o
+    0x200006e8   COMPRESSED   0x000000d8   Data   RW          736    .data               emv_contectless.o
+    0x200007c0   COMPRESSED   0x0000016c   Data   RW          766    .data               rfid.o
+    0x2000092c   COMPRESSED   0x00000005   Data   RW          800    .data               fusion.o
+    0x20000931   COMPRESSED   0x00000005   Data   RW          858    .data               optimize.lib(optimize.o)
+    0x20000936   COMPRESSED   0x00000002   PAD
+    0x20000938   COMPRESSED   0x00000004   Data   RW          892    .data               mc_w.l(rand.o)
+    0x2000093c   COMPRESSED   0x00000004   Data   RW         1266    .data               mc_w.l(stdout.o)
+    0x20000940   COMPRESSED   0x00000004   Data   RW         1277    .data               mc_w.l(mvars.o)
+    0x20000944   COMPRESSED   0x00000004   Data   RW         1278    .data               mc_w.l(mvars.o)
+    0x20000948   COMPRESSED   0x00000004   Data   RW         1282    .data               mc_w.l(errno.o)
+    0x2000094c        -       0x00000c24   Zero   RW          363    .bss                uart.o
+    0x20001570        -       0x00000259   Zero   RW          403    .bss                nfc_hal_config.o
+    0x200017c9        -       0x00000403   Zero   RW          445    .bss                nfc_hal_debug.o
+    0x20001bcc        -       0x00000020   Zero   RW          482    .bss                nfc_hal_transfer.o
+    0x20001bec        -       0x00000438   Zero   RW          700    .bss                card_emu.o
+    0x20002024        -       0x00000010   Zero   RW          735    .bss                emv_contectless.o
+    0x20002034        -       0x0000012c   Zero   RW          764    .bss                rfid.o
+    0x20002160        -       0x00004000   Zero   RW            2    HEAP                startup_mhscpu.o
+    0x20006160        -       0x00002000   Zero   RW            1    STACK               startup_mhscpu.o
+
+
+==============================================================================
+
+Image component sizes
+
+
+      Code (inc. data)   RO Data    RW Data    ZI Data      Debug   Object Name
+
+      3860        258         44       1648       1080      41480   card_emu.o
+      4520        670          0        216         16       9224   emv_contectless.o
+      1928        162          0          0          0       5922   felica.o
+       468        154          0          5          0      26476   fusion.o
+       296          6          0          0          0       1322   gpio.o
+      1288         30          0          0          0       3713   iso14443_4.o
+      2460        238          0         36          0       5222   iso14443a.o
+      1876        248          0         36          0      10148   iso14443b.o
+      4064        310          0          0          0      13709   iso15693.o
+       216         78          0          0          0      25697   main.o
+       232         14         66          0          0       1579   mhscpu_exti.o
+      2156         54         82          8          0       6616   mhscpu_gpio.o
+      2268         34         65          0          0       7190   mhscpu_spi.o
+      1108         66         69          0          0       5385   mhscpu_sysctrl.o
+       720          8         67          0          0       4609   mhscpu_timer.o
+      1008         22         66          0          0       8264   mhscpu_uart.o
+      1100        100          0          0          0       3622   mifare.o
+       460         80          0          0          0      26091   misc.o
+      1756         68          0          2        601      11095   nfc_hal_config.o
+       292         10          0          0       1027       4452   nfc_hal_debug.o
+       448         16          0         22          0       3761   nfc_hal_dpo.o
+      3132        416         36          1         32       9753   nfc_hal_transfer.o
+      8720       1172         12        364        300      23895   rfid.o
+       264          8          0          4          0       1864   spi.o
+        56         18        188          0      24576        972   startup_mhscpu.o
+        64         20          0          4          0      72509   system_mhscpu.o
+       260         14          0          4          0       2637   timer.o
+       580         18          0          0       3108      28004   uart.o
+
+    ----------------------------------------------------------------------
+     45600       4292        744       2353      30740     365211   Object Totals
+         0          0         32          0          0          0   (incl. Generated)
+         0          0         17          3          0          0   (incl. Padding)
+
+    ----------------------------------------------------------------------
+
+      Code (inc. data)   RO Data    RW Data    ZI Data      Debug   Library Member Name
+
+        62         10          0          0          0        340   dunder.o
+        40          0          0          0          0         68   fpclassify.o
+       170          0          0          0          0         96   poly.o
+      2520        190        136          0          0        324   pow.o
+         0          0          8          0          0          0   qnan.o
+        76          0          0          0          0         84   sqrt.o
+        86          0          0          0          0          0   __dczerorl2.o
+         0          0          0          0          0          0   entry.o
+         0          0          0          0          0          0   entry10a.o
+         0          0          0          0          0          0   entry11a.o
+         8          4          0          0          0          0   entry2.o
+         4          0          0          0          0          0   entry5.o
+         0          0          0          0          0          0   entry7b.o
+         0          0          0          0          0          0   entry8b.o
+         8          4          0          0          0          0   entry9a.o
+        12          6          0          4          0         68   errno.o
+        30          0          0          0          0          0   handlers.o
+        36          8          0          0          0         68   init.o
+         0          0          0          0          0          0   iusefp.o
+        30          0          0          0          0         68   llshl.o
+        36          0          0          0          0         68   llsshr.o
+        32          0          0          0          0         68   llushr.o
+       188         20          0          0          0        160   malloc.o
+        26          0          0          0          0         80   memcmp.o
+        64          0          0          0          0         76   memmovea.o
+        36          0          0          0          0        108   memseta.o
+         0          0          0          8          0          0   mvars.o
+      1154         54          0          0          0        352   printf8.o
+        36         10          0          4          0        136   rand.o
+         0          0          0          4          0          0   stdout.o
+        14          0          0          0          0         68   strlen.o
+        24          0          0          0          0         76   strncpy.o
+        98          0          0          0          0         92   uldiv.o
+        48          0          0          0          0         68   cdrcmple.o
+        20          0          0          0          0         68   cfcmple.o
+        20          0          0          0          0         68   cfrcmple.o
+       334          0          0          0          0        148   dadd.o
+       222          0          0          0          0        100   ddiv.o
+       186          0          0          0          0        176   depilogue.o
+        50          0          0          0          0         76   dfixui.o
+        34          0          0          0          0         76   dflti.o
+        26          0          0          0          0         76   dfltui.o
+       228          0          0          0          0         96   dmul.o
+        46          0          0          0          0         80   dscalb.o
+       162          0          0          0          0        100   dsqrt.o
+       176          0          0          0          0        140   fadd.o
+       124          0          0          0          0         88   fdiv.o
+       110          0          0          0          0        168   fepilogue.o
+        40          0          0          0          0         68   ffixui.o
+        10          0          0          0          0         68   ffltui.o
+       100          0          0          0          0         76   fmul.o
+      1394         14          0          5          0       7244   optimize.o
+
+    ----------------------------------------------------------------------
+      8132        320        144         27          0      11384   Library Totals
+        12          0          0          2          0          0   (incl. Padding)
+
+    ----------------------------------------------------------------------
+
+      Code (inc. data)   RO Data    RW Data    ZI Data      Debug   Library Name
+
+      2868        200        144          0          0        912   m_ws.l
+      1922        106          0         20          0       1488   mc_w.l
+      1936          0          0          0          0       1740   mf_w.l
+      1394         14          0          5          0       7244   optimize.lib
+
+    ----------------------------------------------------------------------
+      8132        320        144         27          0      11384   Library Totals
+
+    ----------------------------------------------------------------------
+
+==============================================================================
+
+
+      Code (inc. data)   RO Data    RW Data    ZI Data      Debug   
+
+     53732       4612        888       2380      30740     372095   Grand Totals
+     53732       4612        888        544      30740     372095   ELF Image Totals (compressed)
+     53732       4612        888        544          0          0   ROM Totals
+
+==============================================================================
+
+    Total RO  Size (Code + RO Data)                54620 (  53.34kB)
+    Total RW  Size (RW Data + ZI Data)             33120 (  32.34kB)
+    Total ROM Size (Code + RO Data + RW Data)      55164 (  53.87kB)
+
+==============================================================================
+
